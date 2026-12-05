@@ -204,9 +204,9 @@
 
   /* ── Share ─────────────────────────────────────────── */
   (function share() {
-    var btn = $('#shareBtn');
-    if (!btn) return;
-    btn.addEventListener('click', function () {
+    var btns = $$('.js-share');
+    if (!btns.length) return;
+    function onShare() {
       var url = window.location.href;
       var payload = {
         title: '신후선 팀장 | 보험 상담 명함',
@@ -225,7 +225,8 @@
           toast('주소: ' + url);
         });
       }
-    });
+    }
+    btns.forEach(function (b) { b.addEventListener('click', onShare); });
   })();
 
   /* ── Image viewer (zoom / pinch / pan) ─────────────── */
