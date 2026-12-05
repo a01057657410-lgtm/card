@@ -803,8 +803,9 @@ dialog::backdrop { background: rgba(4, 14, 11, .72); -webkit-backdrop-filter: bl
 @media (min-width: 720px) {
   body { padding-bottom: 0; }
   .hero { padding: 40px 0 56px; }
-  .portrait { width: 142px; }
-  .hero__name { font-size: 3rem; }
+  .portrait { width: 164px; }
+  .hero__body { gap: 24px; }
+  .hero__name { font-size: 3.15rem; }
   .hero__slogan { font-size: 1.15rem; }
   .section { padding: 80px 0; }
   .footer { padding-bottom: 56px; }
