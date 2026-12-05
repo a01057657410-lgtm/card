@@ -818,12 +818,15 @@ dialog::backdrop { background: rgba(4, 14, 11, .72); -webkit-backdrop-filter: bl
 }
 
 @media (min-width: 1024px) {
-  body {
-    background:
-      radial-gradient(60% 40% at 50% 0%, rgba(198, 166, 107, .08), transparent 70%),
-      #EFE9DC;
-  }
-  .hero, main, .footer { background-clip: padding-box; }
+  :root { --wrap: 700px; }
+  .hero { padding: 52px 0 68px; }
+  .hero__name { font-size: 3.5rem; }
+  .hero__slogan { font-size: 1.24rem; }
+  .portrait { width: 188px; }
+  .hero__body { gap: 34px; }
+  .certs { gap: 16px; }
+  .svc { flex: 0 0 31.5%; }
+  .section { padding: 92px 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
