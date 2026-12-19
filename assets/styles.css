@@ -357,6 +357,16 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .prose p { font-size: 17px; line-height: 1.8; color: var(--body); }
 .prose p + p { margin-top: 12px; }
+.prose strong { font-weight: 800; color: var(--ink); }
+.prose .prose__name { font-size: 1.08em; letter-spacing: -0.01em; }
+.prose .pt { color: var(--coral-2); font-weight: 800; }
+.prose .hl {
+  font-weight: 800; color: var(--ink);
+  padding: 1px 3px; border-radius: 5px;
+  background: linear-gradient(transparent 52%, var(--butter-2) 52%, var(--butter-2) 96%, transparent 96%);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.prose .hl--lg { font-size: 1.06em; }
 
 .sign {
   margin-top: 18px; text-align: right;
