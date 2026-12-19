@@ -1,19 +1,20 @@
 # 신후선 팀장 · 모바일 명함
 
-전국레미콘 보험센터 신후선 팀장의 고객용 모바일 명함 페이지입니다.
+신후선 팀장(보험 18년 · 생성형 AI 실무)의 고객용 모바일 명함 페이지입니다.
 GitHub Pages로 배포됩니다.
 
 - 주소: https://a01057657410-lgtm.github.io/card/
-- 운세 사이트(`saju`)와는 별개의 저장소입니다.
+- 소개 홈페이지(`/home/`), 꽃길 쉼터(`/saju/`)와는 별개의 저장소입니다.
 
 ## 파일 구성
 
 | 파일 | 설명 |
 | --- | --- |
 | `index.html` | 페이지 전체(모든 문구와 보험사 ARS 번호) |
-| `assets/styles.css` | 디자인(색·글꼴·여백) |
+| `assets/styles.css` | 디자인(아이보리·따뜻한 파스텔 색, 글꼴, 여백) |
 | `assets/app.js` | 상담 신청 문자 만들기, 보험사 검색, 자격증 확대 보기, 공유 |
-| `assets/profile-arch.webp` | 히어로 프로필 사진 |
+| `assets/profile-clay.webp` | 히어로 3D 점토 프로필 이미지 |
+| `assets/icon-claim.webp`, `icon-analysis.webp`, `icon-consult.webp`, `icon-ai.webp` | 도와드리는 일 4가지 3D 점토 아이콘 |
 | `assets/cert-life.webp`, `assets/cert-general.webp` | 생명·손해보험 판매자격 등록증 |
 | `assets/claim-guide.webp` | 보험금 청구 병원 서류 안내 이미지 |
 | `assets/og.jpg` | 카카오톡·문자로 링크를 보낼 때 보이는 미리보기 이미지 |

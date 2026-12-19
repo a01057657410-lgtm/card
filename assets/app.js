@@ -124,15 +124,22 @@
     var sms = $('#smsSend');
     var copyBtn = $('#copyAll');
 
-    function buildMessage() {
-      var name = form.name.value.trim();
-      var phone = form.phone.value.trim();
-      var time = form.time.value;
-      var area = form.area.value;
-      var channel = (form.querySelector('input[name="channel"]:checked') || {}).value || '전화';
-      var memo = form.memo.value.trim();
+    var fName = form.elements['name'];
+    var fPhone = form.elements['phone'];
+    var fTime = form.elements['time'];
+    var fArea = form.elements['area'];
+    var fMemo = form.elements['memo'];
+    var fAgree = form.elements['f-agree'] || $('#f-agree');
 
-      var lines = ['[보험 상담 신청]', '이름: ' + name, '연락처: ' + phone, '희망 채널: ' + channel];
+    function buildMessage() {
+      var name = fName.value.trim();
+      var phone = fPhone.value.trim();
+      var time = fTime.value;
+      var area = fArea.value;
+      var channel = (form.querySelector('input[name="channel"]:checked') || {}).value || '전화';
+      var memo = fMemo.value.trim();
+
+      var lines = ['[상담 신청]', '이름: ' + name, '연락처: ' + phone, '희망 채널: ' + channel];
       if (time) lines.push('희망 시간: ' + time);
       if (area) lines.push('상담 분야: ' + area);
       if (memo) lines.push('상담 내용: ' + memo);
@@ -149,16 +156,16 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
 
-      var name = form.name.value.trim();
-      var phoneDigits = form.phone.value.replace(/[^0-9]/g, '');
+      var name = fName.value.trim();
+      var phoneDigits = fPhone.value.replace(/[^0-9]/g, '');
 
-      if (!name) { toast('이름을 적어 주세요.'); form.name.focus(); return; }
+      if (!name) { toast('이름을 적어 주세요.'); fName.focus(); return; }
       if (phoneDigits.length < 9 || phoneDigits.length > 11) {
-        toast('연락처를 정확히 적어 주세요.'); form.phone.focus(); return;
+        toast('연락처를 정확히 적어 주세요.'); fPhone.focus(); return;
       }
-      if (!form.querySelector('#f-agree').checked) {
+      if (!fAgree.checked) {
         toast('개인정보 수집·이용에 동의해 주세요.');
-        form.querySelector('#f-agree').focus();
+        fAgree.focus();
         return;
       }
 
@@ -209,8 +216,8 @@
     function onShare() {
       var url = window.location.href;
       var payload = {
-        title: '신후선 팀장 | 보험 상담 명함',
-        text: '신후선 팀장 · 전국레미콘 보험센터\n가입부터 보험금 청구까지, 끝까지 책임지는 보험 파트너\n' + PHONE_PRETTY,
+        title: '신후선 팀장 | 보험·AI 실무 모바일 명함',
+        text: '신후선 팀장 · 보험 18년 · 생성형 AI 실무\n가입부터 보험금 청구까지, 끝까지 함께하는 보험·AI 파트너\n' + PHONE_PRETTY,
         url: url
       };
       if (navigator.share) {
@@ -406,7 +413,7 @@
     if (!('IntersectionObserver' in window)) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    var targets = $$('.s-head, .s-title, .lede, .pullquote, .prose, .sign, .svc, .cert, .form, .steps, .search, .tabs, .plate');
+    var targets = $$('.s-tag, .s-title, .lede, .pullquote, .letter, .svc, .cert, .form, .steps, .search, .tabs, .askbox__card, .plate');
     targets.forEach(function (el) { el.classList.add('reveal'); });
 
     var io = new IntersectionObserver(function (entries) {
