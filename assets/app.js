@@ -11,12 +11,12 @@
   /* ── Toast ─────────────────────────────────────────── */
   var toastEl = $('#toast');
   var toastTimer;
-  function toast(msg) {
+  function toast(msg, ms) {
     if (!toastEl) return;
     toastEl.textContent = msg;
     toastEl.classList.add('is-on');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toastEl.classList.remove('is-on'); }, 2200);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('is-on'); }, ms || 2200);
   }
 
   /* ── Service rail dots ─────────────────────────────── */
@@ -208,6 +208,22 @@
       } catch (err) { reject(err); }
     });
   }
+
+  /* ── 카카오톡 ID 복사 ──────────────────────────────── */
+  (function kakaoCopy() {
+    var btns = $$('.js-copy-kakao');
+    if (!btns.length) return;
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var id = btn.dataset.kakao || 'iooo71';
+        copy(id).then(function () {
+          toast("카카오톡 ID '" + id + "' 복사됨 · 카톡 친구추가 → ID로 검색해 주세요", 3600);
+        }, function () {
+          toast('카카오톡 ID: ' + id + ' — 길게 눌러 복사해 주세요', 3600);
+        });
+      });
+    });
+  })();
 
   /* ── Share ─────────────────────────────────────────── */
   (function share() {

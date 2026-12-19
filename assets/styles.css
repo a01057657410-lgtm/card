@@ -262,6 +262,13 @@ ul { margin: 0; padding: 0; list-style: none; }
 .chip-link:active { transform: scale(.98); }
 .chip-link span { font-size: 1.1em; line-height: 1; }
 .chip-link--wide { grid-column: 1 / -1; }
+.chip-link--kakao {
+  background: linear-gradient(180deg, #FFFCF2 0%, #FFF4D9 100%);
+  border-color: #F1D28A;
+  color: #6B3A22;
+  cursor: pointer;
+}
+.chip-link--kakao:active { background: #FFEEC6; }
 
 .hero__meta {
   display: flex; flex-wrap: wrap; justify-content: center; gap: 7px;
@@ -432,12 +439,23 @@ ul { margin: 0; padding: 0; list-style: none; }
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
   margin-top: 14px;
 }
+.ai-tools li { display: flex; }
 .ai-tool {
   display: flex; flex-direction: column; align-items: center; gap: 6px;
+  width: 100%;
   padding: 10px 4px 9px; border-radius: 18px;
   background: rgba(255, 255, 255, .78);
   border: 1px solid rgba(120, 90, 70, .10);
   box-shadow: inset 0 1px 0 #fff, 0 8px 14px -12px rgba(150, 100, 50, .55);
+  text-decoration: none; color: inherit;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .14s ease, background-color .14s ease, box-shadow .14s ease;
+}
+.ai-tool:active { transform: scale(.97); background: #FFFBF5; }
+.ai-tool__go {
+  display: inline-flex; align-items: center; gap: 2px;
+  font-size: 11.5px; font-weight: 800; line-height: 1.15; letter-spacing: -0.01em;
+  color: #A2542F; white-space: nowrap;
 }
 .ai-tool__ico {
   display: grid; place-items: center;
@@ -793,7 +811,16 @@ ul { margin: 0; padding: 0; list-style: none; }
 .step__body { padding: 0 16px 18px; }
 .step__body p { font-size: 16px; line-height: 1.78; color: var(--body-2); }
 .step__body p + p { margin-top: 8px; }
-.claim-guide-btn { margin-top: 18px; min-height: 58px; font-size: 17.5px; }
+.claim-guide-btn {
+  margin-top: 18px; min-height: 60px; font-size: 17.5px; font-weight: 800;
+  background: linear-gradient(180deg, #FFF8F1 0%, #FFF1E6 100%);
+  border: 2px solid #D97745;
+  color: #7A3A1E;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 12px 22px -14px rgba(190, 100, 55, .55);
+}
+.claim-guide-btn:active {
+  background: #FFE8D6; transform: scale(.98);
+}
 
 /* ── Ask box ───────────────────────────────────────────── */
 .askbox { padding: 8px 20px 30px; background: var(--bg); }
@@ -1007,7 +1034,7 @@ dialog::backdrop { background: rgba(55, 38, 28, .58); -webkit-backdrop-filter: b
   position: fixed; z-index: 60;
   left: 50%; bottom: calc(94px + env(safe-area-inset-bottom));
   transform: translate(-50%, 8px);
-  padding: 12px 20px; border-radius: 999px;
+  padding: 12px 20px; border-radius: 22px;
   background: #5B4232;
   color: #FFFDF8; font-size: 15px; font-weight: 700; letter-spacing: -0.01em;
   box-shadow: 0 14px 26px -12px rgba(60, 35, 20, .6);
