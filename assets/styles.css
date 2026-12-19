@@ -408,6 +408,13 @@ ul { margin: 0; padding: 0; list-style: none; }
 .svc p {
   margin-top: 8px; font-size: 16px; line-height: 1.72; color: var(--body-2);
 }
+.svc .pt { color: var(--coral-2); font-weight: 800; }
+.svc .hl {
+  font-weight: 800; color: var(--ink);
+  padding: 1px 3px; border-radius: 5px;
+  background: linear-gradient(transparent 52%, var(--butter-2) 52%, var(--butter-2) 96%, transparent 96%);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
 .svc__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .svc__tags li {
   font-size: 13.5px; font-weight: 700; letter-spacing: -0.01em; color: #7A5A44;
@@ -537,6 +544,11 @@ ul { margin: 0; padding: 0; list-style: none; }
 .field--half { grid-column: span 1; }
 .field--full { grid-column: 1 / -1; }
 .field--half .field--full { grid-column: 1 / -1; }
+
+/* 좁은 화면에서는 두 칸 선택칸도 한 줄 전체로 — 긴 보험 이름이 잘리지 않게 */
+@media (max-width: 599px) {
+  .form .field--half { grid-column: 1 / -1; }
+}
 
 .field label, .chips legend {
   display: block; margin-bottom: 6px; padding: 0;
