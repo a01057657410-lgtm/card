@@ -527,8 +527,8 @@ textarea.inp{resize:vertical;min-height:108px;line-height:1.55}
           <h3 class="block__t" id="sn-h1"><span class="block__n">1</span>생년월일 넣기</h3>
           <div class="field">
             <label class="field__l" for="sangBirth">생년월일 8자리 <i>(주민등록상 생년월일)</i></label>
-            <input class="inp" id="sangBirth" type="text" inputmode="numeric" maxlength="10" placeholder="예: 1972-02-11" autocomplete="off">
-            <p class="block__hint" id="sangMsg">숫자 8자리만 넣으면 자동으로 연-월-일을 맞춰 드려요. (예: 19720211)</p>
+            <input class="inp" id="sangBirth" type="text" inputmode="numeric" maxlength="10" placeholder="예: 1985-05-15" autocomplete="off">
+            <p class="block__hint" id="sangMsg">숫자 8자리만 넣으면 자동으로 연-월-일을 맞춰 드려요. (예: 19850515)</p>
           </div>
         </section>
         <section class="block" aria-labelledby="sn-h2">
@@ -988,7 +988,7 @@ function renderSang(){
       '<p class="res-empty__t">'+(txt||'생년월일을 넣으면<br>여기에 결과가 나와요.')+'</p>'+
       '<p class="res-empty__s">생년월일은 이 기기 안에서만 계산돼요.</p></div>';
   }
-  if(!raw){ msg.textContent='숫자 8자리만 넣으면 자동으로 연-월-일을 맞춰 드려요. (예: 19720211)'; msg.style.color=''; placeholder(); return; }
+  if(!raw){ msg.textContent='숫자 8자리만 넣으면 자동으로 연-월-일을 맞춰 드려요. (예: 19850515)'; msg.style.color=''; placeholder(); return; }
   if(raw.length<8){ msg.textContent='생년월일 8자리를 모두 넣어 주세요.'; msg.style.color='#BC5229'; placeholder('생년월일 8자리를 모두 채워 주세요.'); return; }
   var birth=parseBirth(raw);
   if(!birth){ msg.textContent='없는 날짜예요. 생년월일을 다시 확인해 주세요.'; msg.style.color='#BC5229'; placeholder('생년월일을 다시 확인해 주세요.'); return; }
