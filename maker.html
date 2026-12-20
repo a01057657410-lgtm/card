@@ -611,12 +611,21 @@ textarea.inp{resize:vertical;min-height:108px;line-height:1.55}
           <div class="field">
             <label class="field__l" for="rank">직함</label>
             <input class="inp" id="rank" type="text" maxlength="14" value="보험설계사" placeholder="예: 보험설계사" autocomplete="off" enterkeyhint="next">
-            <div class="ex" id="rankQuick">
-              <button type="button" class="chip" data-rank="보험설계사" aria-pressed="false">보험설계사</button>
-              <button type="button" class="chip" data-rank="팀장" aria-pressed="false">팀장</button>
-              <button type="button" class="chip" data-rank="지점장" aria-pressed="false">지점장</button>
+            <div class="ex" id="rankQuick" role="group" aria-label="직함 빠른 선택">
+              <button type="button" class="chip" data-rank="대표" aria-pressed="false">대표</button>
+              <button type="button" class="chip" data-rank="법인대표" aria-pressed="false">법인대표</button>
+              <button type="button" class="chip" data-rank="개인사업자" aria-pressed="false">개인사업자</button>
+              <button type="button" class="chip" data-rank="원장" aria-pressed="false">원장</button>
+              <button type="button" class="chip" data-rank="소장" aria-pressed="false">소장</button>
+              <button type="button" class="chip" data-rank="이사" aria-pressed="false">이사</button>
               <button type="button" class="chip" data-rank="본부장" aria-pressed="false">본부장</button>
+              <button type="button" class="chip" data-rank="지점장" aria-pressed="false">지점장</button>
+              <button type="button" class="chip" data-rank="팀장" aria-pressed="false">팀장</button>
+              <button type="button" class="chip" data-rank="강사" aria-pressed="false">강사</button>
+              <button type="button" class="chip" data-rank="전문가" aria-pressed="false">전문가</button>
+              <button type="button" class="chip" data-rank="보험설계사" aria-pressed="false">보험설계사</button>
             </div>
+            <p class="block__hint">위 버튼을 누르면 바로 들어가고, 다른 직함은 입력칸에 직접 적어도 돼요.</p>
           </div>
           <div class="field">
             <label class="field__l" for="co">소속·지점 <i>(선택 · 비우면 표시되지 않아요)</i></label>
@@ -644,7 +653,7 @@ textarea.inp{resize:vertical;min-height:108px;line-height:1.55}
             <p class="block__hint">고객이 카톡에서 그대로 검색할 수 있게 적어 주세요. 비워 두면 명함에 나오지 않아요.</p>
           </div>
           <div class="field">
-            <label class="field__l" for="qrFile">상담 QR 이미지 <i>(선택 · 넣으면 명함 오른쪽 아래에 '카톡 1:1 상담 QR'로 들어가요)</i></label>
+            <label class="field__l" for="qrFile">상담 QR 이미지 <i>(선택 · 넣으면 이름 오른쪽 옆에 '카톡 1:1 상담 QR'로 들어가요)</i></label>
             <div class="upload upload--qr">
               <span class="upload__thumb upload__thumb--qr" id="qrThumb" aria-hidden="true">▦</span>
               <label class="upload__btn upload__btn--sm" for="qrFile">
@@ -652,7 +661,7 @@ textarea.inp{resize:vertical;min-height:108px;line-height:1.55}
               </label>
               <input class="sr-only" id="qrFile" type="file" accept="image/*">
             </div>
-            <p class="block__hint" id="qrMsg">오픈채팅·상담 링크 QR을 넣으면 명함 오른쪽 아래에 들어가요. 비워 두면 QR 없이 만들어져요.</p>
+            <p class="block__hint" id="qrMsg">오픈채팅·상담 링크 QR을 넣으면 이름 오른쪽 옆에 들어가요. 비워 두면 QR 없이 만들어져요.</p>
           </div>
         </section>
 
@@ -1279,6 +1288,11 @@ function drawPhoto(d,T,photoH){
 function draw(d){
   var T=THEMES[d.theme]||THEMES.cream;
   var blocks=[];
+  var hasQR=!!(d.qr && qrImg && qrImg.naturalWidth>0);
+  /* 상담 QR은 사진 아래 '이름(직함)' 줄 오른쪽 옆에 둔다. 왼쪽 글은 QR 오른쪽 폭을 비워 둔다. */
+  var QR_TILE=244, QR_GAP=30, QR_CAP_H=48;
+  var LW=hasQR ? (CW-QR_TILE-QR_GAP) : CW;
+  var topBlocks=[];
 
   /* 1) 이름 · 직함 · 소속 */
   (function(){
@@ -1292,14 +1306,25 @@ function draw(d){
       return {wn:wn, wt:wt, ts:ts};
     }
     var m=measure(NS);
-    while(NS>64 && m.wn+(m.wt?16+m.wt:0)>CW){ NS-=4; m=measure(NS); }
-    var chipH=c?50:0, chipGap=c?12:0, rowH=Math.round(NS*1.08);
-    blocks.push({h:chipH+chipGap+rowH, draw:function(x,y){
+    while(NS>64 && m.wn+(m.wt?16+m.wt:0)>LW){ NS-=4; m=measure(NS); }
+    /* 이름이 길어 한 줄에 직함까지 안 들어가면 직함을 이름 아래 줄로 내린다 */
+    var titleBelow=hasName && hasTitle && (m.wn+16+m.wt>LW);
+    var nameSize=NS, nameText=(hasName?d.name:'이름'), nameTxt=null, titleTxt=null;
+    var nameW=m.wn, titleSize=m.ts;
+    if(titleBelow){
+      nameTxt=fitSingle(nameText,800,NS,LW,44);
+      nameText=nameTxt.text; nameSize=nameTxt.size;
+      ctx.font=font(800,nameSize); nameW=ctx.measureText(nameText).width;
+      titleSize=Math.round(nameSize*0.6);
+      titleTxt=fitSingle(d.title,800,titleSize,LW,24);
+    }
+    var chipH=c?50:0, chipGap=c?12:0, rowH=Math.round(nameSize*1.08)+(titleBelow?Math.round(titleSize*1.2):0);
+    topBlocks.push({h:chipH+chipGap+rowH, draw:function(x,y){
       var yy=y;
       if(c){
-        var cs=fitSingle(c,700,32,CW-80,24);
+        var cs=fitSingle(c,700,32,LW-80,24);
         var ctw=ctx.measureText(cs.text).width;
-        var cw=Math.min(CW, 44+ctw+22);
+        var cw=Math.min(LW, 44+ctw+22);
         rr(x,yy,cw,50,25); ctx.fillStyle='rgba(255,255,255,.74)'; ctx.fill();
         rr(x,yy,cw,50,25); ctx.lineWidth=2; ctx.strokeStyle=T.line; ctx.stroke();
         ctx.fillStyle=T.accent; ctx.beginPath(); ctx.arc(x+26,yy+25,6,0,Math.PI*2); ctx.fill();
@@ -1309,12 +1334,17 @@ function draw(d){
         yy+=chipH+chipGap;
       }
       ctx.textAlign='left'; ctx.textBaseline='alphabetic';
-      var base=yy+Math.round(NS*0.86);
-      ctx.font=font(800,NS); ctx.fillStyle=hasName?T.ink:T.mute;
-      ctx.fillText(hasName?d.name:'이름', x, base);
+      var base=yy+Math.round(nameSize*0.86);
+      ctx.font=font(800,nameSize); ctx.fillStyle=hasName?T.ink:T.mute;
+      ctx.fillText(nameText, x, base);
       if(hasName && hasTitle){
-        ctx.font=font(800,m.ts); ctx.fillStyle=T.accentInk;
-        ctx.fillText(d.title, x+m.wn+16, base);
+        if(titleBelow){
+          ctx.font=font(800,titleTxt.size); ctx.fillStyle=T.accentInk;
+          ctx.fillText(titleTxt.text, x, base+Math.round(titleSize*1.2));
+        }else{
+          ctx.font=font(800,m.ts); ctx.fillStyle=T.accentInk;
+          ctx.fillText(d.title, x+nameW+16, base);
+        }
       }
     }});
   })();
@@ -1322,8 +1352,8 @@ function draw(d){
   /* 2) 자격·경력 */
   if(d.cred.length){
     var credH=54;
-    var fitCred=d.cred.slice(0,2).map(function(l){ return fitSingle(l,600,40,CW-34,26); });
-    blocks.push({h:fitCred.length*credH, draw:function(x,y){
+    var fitCred=d.cred.slice(0,2).map(function(l){ return fitSingle(l,600,40,LW-34,26); });
+    topBlocks.push({h:fitCred.length*credH, draw:function(x,y){
       var yy=y; ctx.textAlign='left'; ctx.textBaseline='alphabetic';
       fitCred.forEach(function(f){
         ctx.fillStyle=T.accent; ctx.beginPath(); ctx.arc(x+9,yy+Math.round(credH/2),7,0,Math.PI*2); ctx.fill();
@@ -1339,11 +1369,11 @@ function draw(d){
     var tel=telFmt(d.tel)||'010-0000-0000', hasTel=!!d.tel;
     var kid=kakaoText(d.kid);
     var PH=88, KH=72, KG=14;
-    blocks.push({h:PH+(kid?KG+KH:0), draw:function(x,y){
+    topBlocks.push({h:PH+(kid?KG+KH:0), draw:function(x,y){
       var cxI=x+PH/2, cyI=y+PH/2;
       ctx.fillStyle=T.tint; ctx.beginPath(); ctx.arc(cxI,cyI,PH/2,0,Math.PI*2); ctx.fill();
       glyph(PHONE_PATH,cxI,cyI,42,T.accent);
-      var tf=fitSingle(tel,800,66,CW-PH-26,40);
+      var tf=fitSingle(tel,800,66,LW-PH-26,40);
       ctx.font=font(800,tf.size); ctx.fillStyle=hasTel?T.ink:T.mute;
       ctx.textAlign='left'; ctx.textBaseline='alphabetic';
       ctx.fillText(tf.text, x+PH+26, y+Math.round(PH/2+tf.size*0.36));
@@ -1352,9 +1382,37 @@ function draw(d){
         ctx.fillStyle='rgba(255,255,255,.82)'; ctx.beginPath(); ctx.arc(x+KH/2,ky+KH/2,KH/2,0,Math.PI*2); ctx.fill();
         ctx.lineWidth=2; ctx.strokeStyle=T.line; ctx.stroke();
         glyph(CHAT_PATH,x+KH/2,ky+KH/2,34,T.accent);
-        var kf=fitSingle(kid,700,42,CW-KH-24,28);
+        var kf=fitSingle(kid,700,42,LW-KH-24,28);
         ctx.font=font(700,kf.size); ctx.fillStyle=T.soft;
         ctx.fillText(kf.text, x+KH+24, ky+Math.round(KH/2+kf.size*0.36));
+      }
+    }});
+  })();
+
+  /* 이름·자격·연락처 묶음 (QR이 있으면 오른쪽 옆 자리는 QR이 쓴다) */
+  (function(){
+    var leftH=16*Math.max(0,topBlocks.length-1), i;
+    for(i=0;i<topBlocks.length;i++) leftH+=topBlocks[i].h;
+    var qrH=hasQR ? (QR_TILE+12+QR_CAP_H) : 0;
+    blocks.push({h:Math.max(leftH,qrH), draw:function(x,y){
+      var yy=y;
+      for(var k=0;k<topBlocks.length;k++){
+        topBlocks[k].draw(x,yy);
+        yy+=topBlocks[k].h+16;
+      }
+      if(hasQR){
+        var qx=x+CW-QR_TILE, qy=y, qrR=Math.round(QR_TILE*0.12);
+        ctx.save();
+        ctx.shadowColor='rgba(150,95,65,.16)'; ctx.shadowBlur=22; ctx.shadowOffsetY=8;
+        rr(qx,qy,QR_TILE,QR_TILE,qrR); ctx.fillStyle='#FFFFFF'; ctx.fill();
+        ctx.restore();
+        rr(qx,qy,QR_TILE,QR_TILE,qrR); ctx.lineWidth=2; ctx.strokeStyle=T.line; ctx.stroke();
+        var qpad=Math.round(QR_TILE*0.05), qinner=QR_TILE-2*qpad;
+        ctx.drawImage(qrImg, qx+qpad, qy+qpad, qinner, qinner);
+        var cap=fitSingle('카톡 1:1 상담 QR', 800, 32, QR_TILE+24, 20);
+        ctx.font=font(800,cap.size); ctx.fillStyle=T.accentInk; ctx.textAlign='center'; ctx.textBaseline='alphabetic';
+        ctx.fillText(cap.text, qx+QR_TILE/2, qy+QR_TILE+12+Math.round(cap.size*0.86));
+        ctx.textAlign='left';
       }
     }});
   })();
@@ -1413,18 +1471,17 @@ function draw(d){
     })();
   }
 
-  /* 사진 높이 정하기 (상담 QR이 들어가면 아래 자리를 비워 둔다) */
+  /* 사진 높이 정하기 (내용이 많아 자리가 모자랄 때만 사진을 줄인다) */
   var sum=0, bi;
   for(bi=0;bi<blocks.length;bi++) sum+=blocks[bi].h;
   var bCount=blocks.length;
-  var hasQR=!!(d.qr && qrImg && qrImg.naturalWidth>0);
-  var photoH=PHOTO.h, QR_BAND_MIN=300;
-  if(hasQR){
-    var tries=[880,820,760,700,640,590];
-    photoH=tries[tries.length-1];
+  var photoH=PHOTO.h, gapFloor=16;
+  if(bCount>1 && sum+gapFloor*(bCount-1) > AREA_BOTTOM-(PHOTO.y+photoH+46)){
+    var tries=[820,760,700,640,590,540,500];
     for(var ti=0; ti<tries.length; ti++){
-      var hh=tries[ti], tAt=PHOTO.y+hh+46, tEnd=tAt+sum+16*Math.max(0,bCount-1);
-      if(AREA_BOTTOM - tEnd >= QR_BAND_MIN){ photoH=hh; break; }
+      var hh=tries[ti];
+      if(sum+gapFloor*(bCount-1) <= AREA_BOTTOM-(PHOTO.y+hh+46)){ photoH=hh; break; }
+      photoH=hh;
     }
   }
   var areaTop=PHOTO.y+photoH+46, area=AREA_BOTTOM-areaTop;
@@ -1445,59 +1502,25 @@ function draw(d){
 
   drawPhoto(d,T,photoH);
 
-  /* 세로 배치 */
+  /* 세로 배치 — 남는 자리는 간격과 위아래 여백으로 고루 나눈다 */
   var gap=16, topOff=0;
   if(bCount>1){
     var natural=sum+16*(bCount-1);
     if(natural<=area){
       var slack=area-natural;
-      if(hasQR){
-        var band0=AREA_BOTTOM-(areaTop+natural);
-        var reserve=Math.min(302, band0);
-        var availQR=area-reserve;
-        topOff=Math.max(0, Math.floor((availQR-natural)*0.5));
-        gap=16;
-      }else{
-        gap=16+Math.min(30,Math.floor(slack*0.6/(bCount-1)));
-        var used=sum+gap*(bCount-1);
-        topOff=Math.floor((area-used)*0.5);
-      }
+      gap=16+Math.min(hasQR?38:30,Math.floor(slack*0.6/(bCount-1)));
+      var used=sum+gap*(bCount-1);
+      topOff=Math.floor((area-used)*0.5);
     }else{
-      gap=Math.max(8,Math.floor((area-sum)/(bCount-1)));
+      gap=Math.max(4,Math.floor((area-sum)/(bCount-1)));
     }
   }else if(bCount===1){
-    if(!hasQR) topOff=Math.floor((area-sum)*0.5);
+    topOff=Math.floor((area-sum)*0.5);
   }
   var y=areaTop+topOff;
   for(bi=0;bi<bCount;bi++){
     blocks[bi].draw(CX,y);
     y+=blocks[bi].h+gap;
-  }
-  var contentEnd=y-gap;
-
-  /* 6) 카톡 1:1 상담 QR (오른쪽 아래) */
-  if(hasQR){
-    var band=AREA_BOTTOM-contentEnd;
-    var qrTile=Math.min(288, band-14);
-    if(qrTile>=110){
-      var qx=CX+CW-qrTile, qy=AREA_BOTTOM-qrTile, qrR=Math.round(qrTile*0.12);
-      ctx.save();
-      ctx.shadowColor='rgba(150,95,65,.16)'; ctx.shadowBlur=22; ctx.shadowOffsetY=8;
-      rr(qx,qy,qrTile,qrTile,qrR); ctx.fillStyle='#FFFFFF'; ctx.fill();
-      ctx.restore();
-      rr(qx,qy,qrTile,qrTile,qrR); ctx.lineWidth=2; ctx.strokeStyle=T.line; ctx.stroke();
-      var qpad=Math.round(qrTile*0.05), qinner=qrTile-2*qpad;
-      ctx.drawImage(qrImg, qx+qpad, qy+qpad, qinner, qinner);
-      var cpx=qx-28;
-      ctx.textAlign='right'; ctx.textBaseline='alphabetic';
-      var capSize=Math.min(42, Math.max(30, Math.round(qrTile*0.18)));
-      ctx.font=font(800,capSize); ctx.fillStyle=T.ink;
-      ctx.fillText('카톡 1:1 상담 QR', cpx, qy+Math.round(qrTile*0.5)-4);
-      var sub=fitSingle('휴대폰 카메라로 찍어 바로 연결', 600, Math.max(24,Math.round(capSize*0.64)), cpx-CX-8, 20);
-      ctx.font=font(600,sub.size); ctx.fillStyle=T.soft;
-      ctx.fillText(sub.text, cpx, qy+Math.round(qrTile*0.5)+Math.round(capSize*0.95));
-      ctx.textAlign='left';
-    }
   }
 }
 
@@ -1702,7 +1725,7 @@ qrInput.addEventListener('change',function(){
     qrURL=url; qrImg=im;
     qrThumb.style.backgroundImage='url("'+url+'")'; qrThumb.textContent=''; qrThumb.classList.add('has');
     qrBtnText.textContent='다른 QR로 바꾸기';
-    if(qrMsg) qrMsg.textContent='QR 이미지를 넣었어요. 명함 오른쪽 아래에 들어가요.';
+    if(qrMsg) qrMsg.textContent='QR 이미지를 넣었어요. 이름 오른쪽 옆에 들어가요.';
     schedule();
   };
   im.onerror=function(){
