@@ -101,6 +101,17 @@ button,input,textarea{font:inherit}
 .phead__title{margin:12px 0 0;font-size:clamp(26px,6.8vw,40px);line-height:1.3;letter-spacing:-.035em;font-weight:800;color:var(--ink)}
 .phead__title em{font-style:normal;color:var(--coral-2);background:linear-gradient(transparent 60%, #FFE3A9 60%);padding:0 3px;border-radius:4px}
 .phead__lead{margin:10px auto 0;max-width:620px;font-size:17.5px;line-height:1.6;color:var(--body);font-weight:500}
+.phead--qr .phead__row{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px;text-align:left}
+.phead--qr .phead__title{margin:0;flex:1 1 auto;min-width:0;font-size:clamp(21px,5.3vw,38px)}
+.phead__qr{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px;border-radius:16px;background:#fff;border:1.5px solid #EBD4C0;box-shadow:0 8px 18px -12px rgba(150,95,65,.35);text-decoration:none}
+.phead__qr img{display:block;width:76px;height:76px;border-radius:10px}
+.phead__qr span{font-size:12px;font-weight:800;color:var(--coral-deep);letter-spacing:-.02em;white-space:nowrap}
+@media (min-width:560px){
+  .phead--qr .phead__row{gap:20px}
+  .phead__qr{padding:8px;border-radius:18px}
+  .phead__qr img{width:96px;height:96px}
+  .phead__qr span{font-size:13px}
+}
 
 /* ── 개인정보 안심 안내 ────────────────────────────────── */
 .safe{margin:16px auto 0}
@@ -558,8 +569,14 @@ textarea.inp{resize:vertical;min-height:108px;line-height:1.55}
        🪪 모바일 명함 만들기
   ─────────────────────────────────────────────────────── -->
   <section class="tabpanel" id="panel-card" role="tabpanel" aria-labelledby="tab-card">
-    <div class="phead">
-      <h2 class="phead__title">휴대폰 화면에 딱 맞는<br><em>모바일 명함</em> 만들기</h2>
+    <div class="phead phead--qr">
+      <div class="phead__row">
+        <h2 class="phead__title">휴대폰 화면에 딱 맞는<br><em>모바일 명함</em> 만들기</h2>
+        <a class="phead__qr" href="https://open.kakao.com/o/stQCtiZi" target="_blank" rel="noopener" aria-label="신후선 팀장 카카오톡 1:1 상담 QR코드 — 눌러서 바로 연결">
+          <img src="assets/kakao-qr.png" alt="신후선 팀장 카톡 1:1 상담 QR코드" width="96" height="96">
+          <span>카톡 상담 QR</span>
+        </a>
+      </div>
       <p class="phead__lead">사진과 이름, 전화번호만 넣으면 카톡으로 바로 보낼 수 있는 명함 그림이 만들어집니다.</p>
     </div>
 
@@ -721,15 +738,6 @@ textarea.inp{resize:vertical;min-height:108px;line-height:1.55}
       <a class="kakao-sub__btn kakao-sub__btn--call" href="tel:01057657410"><span aria-hidden="true">📞</span> 전화 010-5765-7410</a>
       <button class="kakao-sub__btn kakao-sub__btn--copy" id="kakaoCopy" type="button" data-kakao-id="iooo71"><span aria-hidden="true">📋</span> 카톡 ID 복사</button>
       <a class="kakao-sub__btn kakao-sub__btn--card" href="https://a01057657410-lgtm.github.io/card/"><span aria-hidden="true">📇</span> 모바일 명함 보기 ↗</a>
-    </div>
-    <div class="kakao-qr">
-      <a class="kakao-qr__link" href="https://open.kakao.com/o/stQCtiZi" target="_blank" rel="noopener" aria-label="신후선 팀장 카카오톡 1:1 오픈채팅 QR코드 — 눌러서 바로 연결">
-        <img src="assets/kakao-qr.png" alt="신후선 팀장 카카오톡 1:1 오픈채팅 QR코드" width="112" height="112" loading="lazy">
-      </a>
-      <div class="kakao-qr__txt">
-        <p class="kakao-qr__t">QR로도 연결돼요</p>
-        <p class="kakao-qr__s">휴대폰 카메라로 QR을 찍거나, QR을 눌러도 카톡 1:1 상담으로 연결돼요.</p>
-      </div>
     </div>
     <p class="kakao-cta__id">카톡 ID: <b>iooo71</b> · 보조로 복사해 카톡 검색창에 붙여넣어도 돼요</p>
   </section>
