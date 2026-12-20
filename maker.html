@@ -1,0 +1,1737 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>실비(실손) 계산기 · 상령일 계산기 · 모바일 명함 만들기 | 신후선 팀장 무료 도구</title>
+<meta name="description" content="무료 도구 세 가지를 한 곳에서. 실비(실손) 계산기, 보험나이·상령일 계산기, 사진·이름·전화번호만 넣으면 휴대폰 화면에 딱 맞는 명함이 만들어지는 모바일 명함 만들기. 넣은 정보는 이 기기 안에서만 계산·제작되며 어디에도 저장되지 않습니다.">
+<meta name="theme-color" content="#FFFBF5">
+<meta property="og:type" content="website">
+<meta property="og:title" content="실비(실손) 계산기 · 상령일 계산기 · 모바일 명함 만들기 | 신후선 팀장 무료 도구">
+<meta property="og:description" content="실비(실손) 계산기, 상령일 계산기, 모바일 명함 만들기. 넣은 정보는 이 기기 안에서만 쓰여요.">
+<meta property="og:url" content="https://a01057657410-lgtm.github.io/card/maker.html">
+<meta property="og:image" content="https://a01057657410-lgtm.github.io/card/assets/og.jpg?v=6">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://a01057657410-lgtm.github.io/card/maker.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#FFFBF5; --bg-2:#FFF5EA;
+  --peach:#FFE7D6; --peach-2:#FFD2B6; --peach-3:#F2AC84;
+  --mint:#E3F5EC; --mint-2:#C9ECDC; --mint-3:#A5DCC4;
+  --sky:#E7F2FB; --sky-2:#C9E0F5; --butter:#FFF6D8; --butter-2:#FFE7A3;
+  --coral:#D96C43; --coral-2:#BC5229; --coral-deep:#9E431F;
+  --green:#2F6A53; --green-2:#3E7A5F;
+  --ink:#46342A; --body:#5B483C; --muted:#8A7668;
+  --line:#F0E0D2; --line-2:#E7CEB9;
+  --white:#fff;
+  --shadow-card: inset 0 1px 0 rgba(255,255,255,.95), 0 18px 36px -22px rgba(150,95,65,.35), 0 4px 10px -6px rgba(150,95,65,.12);
+  --shadow-soft: 0 8px 18px -12px rgba(150,95,65,.30);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0; color:var(--body);
+  font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  font-size:18px; line-height:1.65; letter-spacing:-.01em; word-break:keep-all;
+  background:
+    radial-gradient(900px 520px at 88% -120px, rgba(255,212,181,.50), transparent 72%),
+    radial-gradient(820px 540px at -8% 22%, rgba(201,236,220,.48), transparent 72%),
+    var(--bg);
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+img{max-width:100%;height:auto}
+a{color:inherit}
+button,input,textarea{font:inherit}
+.sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ── 상단 메뉴 (사이트 링크) ───────────────────────────── */
+.topbar{padding:12px 12px 0}
+.topnav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:1080px;margin:0 auto}
+.topnav__link{
+  display:inline-flex;align-items:center;gap:5px;min-height:46px;padding:8px 13px;border-radius:999px;
+  background:rgba(255,255,255,.8); border:2px solid var(--line); color:var(--body);
+  font-size:15px; font-weight:800; letter-spacing:-.03em; line-height:1.2; text-decoration:none; white-space:nowrap;
+  box-shadow:0 4px 10px -8px rgba(150,95,65,.4); -webkit-tap-highlight-color:transparent;
+}
+.topnav__link:active{transform:scale(.98)}
+.topnav__link.is-active{
+  background:linear-gradient(180deg,#FFE9D9 0%,#FFD8BF 100%); border-color:var(--peach-3); color:var(--coral-deep);
+  box-shadow:0 8px 16px -10px rgba(190,95,55,.55), inset 0 1px 0 rgba(255,255,255,.8);
+}
+@media (min-width:820px){
+  .topbar{position:sticky;top:0;z-index:30;padding:10px 16px;background:rgba(255,251,245,.9);backdrop-filter:saturate(1.2) blur(12px);-webkit-backdrop-filter:saturate(1.2) blur(12px);border-bottom:1px solid rgba(231,206,185,.55)}
+  .topnav__link{font-size:16.5px;padding:9px 18px;min-height:50px}
+}
+
+/* ── 페이지 공통 ──────────────────────────────────────── */
+.page{max-width:1120px;margin:0 auto;padding:0 14px 36px}
+.intro{text-align:center;padding:16px 8px 0}
+.intro__t{margin:0;font-size:clamp(20px,4.8vw,26px);font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.intro__s{margin:4px 0 0;font-size:15px;font-weight:700;color:var(--muted)}
+
+/* ── 도구 탭 ──────────────────────────────────────────── */
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px auto 0;max-width:840px}
+.tab{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:86px;padding:10px 6px;
+  border:2px solid var(--line);border-radius:22px;background:rgba(255,255,255,.84);color:var(--body);
+  font-weight:800;letter-spacing:-.03em;cursor:pointer;line-height:1.25;text-align:center;
+  box-shadow:0 8px 16px -14px rgba(150,95,65,.4);transition:transform .12s ease, background .15s ease, border-color .15s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.tab:active{transform:scale(.985)}
+.tab:focus-visible{outline:3px solid #E79B72;outline-offset:2px}
+.tab__ico{font-size:22px;line-height:1}
+.tab__t{display:block;font-size:16.5px;word-break:keep-all}
+.tab[aria-selected="true"]{
+  background:linear-gradient(180deg,#FFE9D9 0%,#FFD7BE 100%);border-color:var(--peach-3);color:var(--coral-deep);
+  box-shadow:0 12px 22px -14px rgba(190,95,55,.6), inset 0 1px 0 rgba(255,255,255,.85);
+}
+@media (min-width:760px){
+  .tabs{gap:10px;margin-top:16px}
+  .tab{flex-direction:row;gap:8px;min-height:62px;padding:10px 18px;border-radius:999px}
+  .tab__t{font-size:19px}
+}
+.tabpanel{padding-top:2px}
+.phead{text-align:center;padding:18px 6px 0;max-width:780px;margin:0 auto}
+.phead__kicker{display:inline-flex;align-items:center;gap:6px;margin:0;padding:6px 14px;border-radius:999px;background:#FFF1E4;border:1.5px solid #F5D6BE;color:#A1502A;font-size:15px;font-weight:800}
+.phead__title{margin:12px 0 0;font-size:clamp(26px,6.8vw,40px);line-height:1.3;letter-spacing:-.035em;font-weight:800;color:var(--ink)}
+.phead__title em{font-style:normal;color:var(--coral-2);background:linear-gradient(transparent 60%, #FFE3A9 60%);padding:0 3px;border-radius:4px}
+.phead__lead{margin:10px auto 0;max-width:620px;font-size:17.5px;line-height:1.6;color:var(--body);font-weight:500}
+
+/* ── 개인정보 안심 안내 ────────────────────────────────── */
+.safe{margin:16px auto 0}
+.safe__in{
+  display:flex;align-items:center;gap:13px;padding:15px 18px;border-radius:24px;
+  background:linear-gradient(135deg,#F2FBF6 0%,#E4F5ED 100%); border:2px solid #CBEADC; color:#2E5B48;
+}
+.safe__ico{flex:0 0 auto;display:grid;place-items:center;width:50px;height:50px;border-radius:16px;background:#fff;font-size:25px;box-shadow:0 8px 16px -12px rgba(60,120,95,.55), inset 0 1px 0 #fff}
+.safe__txt{margin:0;font-size:17.5px;font-weight:800;line-height:1.5;letter-spacing:-.02em}
+.safe__sub{margin:5px 0 0;font-size:15px;font-weight:600;color:#4E7463;line-height:1.55}
+
+/* ── 공통 패널·폼 ─────────────────────────────────────── */
+.panel{background:linear-gradient(180deg,#FFFFFF 0%,#FFFCF8 100%);border:2px solid var(--line);border-radius:28px;box-shadow:var(--shadow-card);padding:20px 16px}
+@media (min-width:560px){.panel{padding:26px 24px}}
+.block + .block{margin-top:22px;padding-top:22px;border-top:1.5px solid #F4E7DB}
+.block__t{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:21px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.3}
+.block__n{flex:0 0 auto;display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:linear-gradient(180deg,#FFE7D5 0%,#FFD1B5 100%);color:#9E4A23;font-size:18px;font-weight:800;box-shadow:inset 0 1px 0 rgba(255,255,255,.85), 0 6px 12px -9px rgba(170,95,55,.6)}
+.block__hint{margin:9px 2px 0;font-size:15.5px;line-height:1.55;color:var(--muted);font-weight:600}
+.block__hint strong{color:var(--coral-2);font-weight:800}
+.field + .field{margin-top:16px}
+.field__l{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;margin:0 0 7px;font-size:18.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.35}
+.field__l i{font-style:normal;font-size:15px;font-weight:700;color:var(--muted)}
+.field__l .req{font-size:15px;font-weight:800;color:var(--coral-2)}
+.inp{
+  display:block;width:100%;min-height:58px;padding:13px 16px;border-radius:16px;border:2px solid var(--line-2);
+  background:#fff;color:var(--ink);font-size:20px;font-weight:600;line-height:1.45;letter-spacing:-.01em;
+  outline:none; -webkit-appearance:none; appearance:none;
+  transition:border-color .15s ease, box-shadow .15s ease;
+}
+.inp::placeholder{color:#BCA99A;font-weight:500}
+.inp:focus{border-color:#ECA380;box-shadow:0 0 0 4px rgba(217,108,67,.14)}
+textarea.inp{resize:vertical;min-height:108px;line-height:1.55}
+.won-wrap{position:relative}
+.won-wrap .inp{padding-right:52px;font-weight:800;font-variant-numeric:tabular-nums}
+.won-wrap .won{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:19px;font-weight:800;color:var(--muted);pointer-events:none}
+
+/* 세그먼트 버튼 */
+.seg{display:grid;gap:8px}
+.seg--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.seg--4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.seg__btn{
+  display:flex;align-items:center;justify-content:center;min-height:56px;padding:8px 6px;cursor:pointer;
+  border:2px solid var(--line);border-radius:16px;background:#fff;color:var(--body);
+  font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.25;text-align:center;
+  box-shadow:0 6px 12px -10px rgba(150,95,65,.35);transition:transform .1s ease, background .15s ease, border-color .15s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.seg__btn:active{transform:translateY(1px)}
+.seg__btn:focus-visible{outline:3px solid #E79B72;outline-offset:2px}
+.seg--4 .seg__btn{font-size:16px;min-height:54px;padding:6px 4px}
+.seg__btn.is-on{background:linear-gradient(180deg,#FFE7D5 0%,#FFD3B9 100%);border-color:var(--peach-3);color:var(--coral-deep);box-shadow:inset 0 1px 0 rgba(255,255,255,.8), 0 10px 18px -12px rgba(190,95,55,.55)}
+
+/* 실비 계산기 */
+.calc-grid{display:grid;gap:16px;margin-top:14px;align-items:start}
+@media (min-width:900px){
+  .calc-grid{grid-template-columns:minmax(0,1fr) 420px;gap:20px}
+  .calc-side{position:sticky;top:78px}
+}
+.gens{display:grid;gap:8px}
+@media (min-width:560px){.gens{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gen{
+  display:flex;align-items:center;gap:11px;width:100%;padding:12px 14px;cursor:pointer;text-align:left;
+  border:2px solid var(--line);border-radius:18px;background:#fff;color:var(--body);
+  box-shadow:0 8px 16px -14px rgba(150,95,65,.4);transition:transform .1s ease, border-color .15s ease, background .15s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.gen:active{transform:scale(.99)}
+.gen:focus-visible{outline:3px solid #E79B72;outline-offset:2px}
+.gen__radio{flex:0 0 auto;width:24px;height:24px;border-radius:50%;border:2.5px solid #E8C7AF;background:#fff;box-shadow:inset 0 1px 2px rgba(150,95,65,.15);transition:border-color .15s ease}
+.gen__txt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.gen__name{font-size:18px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.35}
+.gen__name small{display:block;font-size:14px;font-weight:700;color:var(--muted);margin:1px 0 0;letter-spacing:-.01em;line-height:1.35}
+.gen__desc{font-size:15px;font-weight:700;color:var(--muted);line-height:1.4}
+.gen[aria-checked="true"]{border-color:#E79368;background:#FFF8F1;box-shadow:0 0 0 3px rgba(231,147,104,.22), 0 10px 18px -14px rgba(170,95,55,.45)}
+.gen[aria-checked="true"] .gen__radio{border-color:#D96C43;background:radial-gradient(circle,#D96C43 0 45%,#fff 50% 100%)}
+.gen[aria-checked="true"] .gen__desc{color:#8B4B27}
+
+.calc-side{display:flex;flex-direction:column;gap:12px}
+.disclaim{margin:0;padding:0 4px;font-size:14.5px;line-height:1.6;color:var(--muted);font-weight:600}
+.disclaim b{color:#8B5A3C}
+.result{background:linear-gradient(180deg,#FFF7EE 0%,#FFEEDE 100%);border:2px solid #F5DAC4;border-radius:28px;box-shadow:var(--shadow-card);padding:18px 16px}
+.res-empty{text-align:center;padding:18px 6px 10px}
+.res-empty__ico{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:20px;background:#fff;font-size:32px;box-shadow:0 10px 20px -14px rgba(150,95,65,.5)}
+.res-empty__t{margin:12px 0 0;font-size:19px;font-weight:800;line-height:1.5;color:var(--ink)}
+.res-empty__s{margin:8px 0 0;font-size:15px;font-weight:600;color:var(--muted)}
+.res-kicker{display:inline-block;margin:0;padding:5px 12px;border-radius:999px;background:#fff;border:1.5px solid #F3D5BD;color:#A1502A;font-size:15px;font-weight:800}
+.res-sum{margin:10px 0 0;font-size:17px;font-weight:800;color:var(--body)}
+.res-sum b{font-size:22px;color:var(--ink);letter-spacing:-.01em}
+.res-split{margin:2px 0 0;font-size:14.5px;font-weight:700;color:var(--muted)}
+.res-g2note{margin:10px 0 0;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.75);border:1.5px solid #F3E0D0;font-size:14.5px;font-weight:700;line-height:1.5;color:#8B5A3C}
+.res-card{margin-top:12px;padding:16px 14px 14px;border-radius:22px;background:rgba(255,255,255,.82);border:1.5px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.res-variant{margin:0 0 8px;font-size:17.5px;font-weight:800;color:var(--ink);line-height:1.35}
+.res-variant small{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:#FFF0E2;color:#A8522A;font-size:13px;font-weight:800;vertical-align:2px}
+.res-card__k{margin:0;font-size:16px;font-weight:800;color:var(--green)}
+.res-card__pay{display:flex;align-items:baseline;gap:4px;margin:0;color:var(--ink);line-height:1.1}
+.res-card__pay b{font-size:clamp(34px,9vw,46px);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#1F5A44}
+.res-card__pay span{font-size:20px;font-weight:800;color:#1F5A44}
+.res-card__self{margin:8px 0 0;font-size:16.5px;font-weight:800;color:var(--body)}
+.res-card__self b{font-size:20px;color:var(--coral-2);font-variant-numeric:tabular-nums}
+.res-card__basis{margin:8px 0 0;font-size:14.5px;font-weight:700;color:var(--muted);line-height:1.5}
+.res-card__notes{margin:8px 0 0;padding:0 0 0 16px;display:grid;gap:4px}
+.res-card__notes li{font-size:14.5px;line-height:1.55;font-weight:600;color:#7A6555}
+
+/* 상령일 계산기 */
+.sang-res .sang-today{margin:0;font-size:14.5px;font-weight:700;color:var(--muted)}
+.sang-top{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.sang-mini,.sang-main{border-radius:20px;padding:14px 12px;text-align:center;background:rgba(255,255,255,.8);border:1.5px solid var(--line)}
+.sang-mini span,.sang-main span{display:block;font-size:15.5px;font-weight:800;color:var(--muted)}
+.sang-mini b,.sang-main b{display:block;margin-top:2px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink);line-height:1.15}
+.sang-mini b{font-size:34px}
+.sang-main{background:linear-gradient(180deg,#FFF3E6 0%,#FFE6D2 100%);border-color:#F4C9AB}
+.sang-main span{color:#9A522E}
+.sang-main b{font-size:46px;color:var(--coral-deep)}
+.sang-mini small,.sang-main small{font-size:.45em;font-weight:800;margin-left:2px}
+.sang-flag{margin:10px 0 0;padding:10px 12px;border-radius:14px;background:#FFF7DA;border:1.5px solid #F0DE9B;font-size:15.5px;font-weight:800;color:#7C5A16;line-height:1.45;text-align:center}
+.sang-next{margin-top:10px;border-radius:20px;padding:14px 12px;background:rgba(255,255,255,.8);border:1.5px solid var(--line);text-align:center}
+.sang-next__k{margin:0;font-size:15.5px;font-weight:800;color:var(--green)}
+.sang-next__d{margin:2px 0 0;font-size:clamp(22px,5.8vw,28px);font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.3}
+.sang-next__d small{font-size:.62em;font-weight:800;color:var(--muted)}
+.sang-next__dd{margin:6px 0 0;font-size:30px;font-weight:800;color:var(--coral-2);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.sang-next__dd small{font-size:16px;font-weight:800;color:var(--body);margin-left:4px}
+.sang-note{margin:10px 0 0;font-size:15.5px;font-weight:700;color:var(--body);text-align:center;line-height:1.5}
+.sang-note b{color:var(--coral-2)}
+.sang-notes{margin:10px 0 0;padding:0 0 0 16px;display:grid;gap:4px}
+.sang-notes li{font-size:14px;line-height:1.55;font-weight:600;color:#7A6555}
+
+/* ── 모바일 명함 만들기 (기존) ────────────────────────── */
+.maker{display:grid;gap:16px;margin-top:14px;align-items:start}
+@media (min-width:980px){
+  .maker{grid-template-columns:minmax(0,1fr) 432px;gap:20px}
+  .preview-col{position:sticky;top:78px}
+}
+.swatches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:560px){.swatches{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sw{
+  position:relative;display:flex;flex-direction:column;align-items:stretch;padding:0;overflow:hidden;cursor:pointer;
+  border:2px solid var(--line);border-radius:20px;background:#fff;text-align:left;color:var(--ink);
+  box-shadow:0 8px 16px -14px rgba(150,95,65,.4); transition:transform .12s ease, box-shadow .15s ease, border-color .15s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.sw:active{transform:scale(.985)}
+.sw:focus-visible{outline:3px solid #E79B72;outline-offset:2px}
+.sw__chip{position:relative;display:block;height:64px}
+.sw__dot{position:absolute;left:12px;top:15px;width:34px;height:34px;border-radius:50%;box-shadow:0 6px 12px -8px rgba(120,80,50,.55), inset 0 1px 0 rgba(255,255,255,.65);opacity:.92}
+.sw__bars{position:absolute;right:12px;top:17px;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.sw__bars i{display:block;height:7px;border-radius:999px;opacity:.8}
+.sw__bars i:first-child{width:52px}
+.sw__bars i:last-child{width:34px}
+.sw__pick{position:absolute;right:10px;bottom:8px;font-size:13px;color:#fff;text-shadow:0 1px 3px rgba(120,70,40,.5);opacity:0;transition:opacity .12s}
+.sw__name{display:block;padding:9px 12px 10px;font-size:16.5px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+.sw__name em{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:999px;background:#FFF0E2;color:#A8522A;font-style:normal;font-size:12.5px;font-weight:800;vertical-align:1px}
+.sw[aria-checked="true"]{border-color:#E79368;background:#FFF9F3;box-shadow:0 0 0 3px rgba(231,147,104,.24), 0 12px 22px -14px rgba(170,95,55,.5)}
+.sw[aria-checked="true"] .sw__pick{opacity:1}
+
+.upload{display:flex;align-items:stretch;gap:10px}
+.upload__thumb{
+  flex:0 0 auto;display:grid;place-items:center;width:84px;min-height:84px;border-radius:20px;
+  border:2px dashed var(--line-2);background:#FFF7EF;font-size:30px;overflow:hidden;background-size:cover;background-position:center;
+}
+.upload__thumb.has{border-style:solid;border-color:#F1CDB4}
+.upload__btn{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:84px;padding:12px 14px;cursor:pointer;
+  border:2px dashed #EDC3A2;border-radius:20px;background:linear-gradient(180deg,#FFF8F1,#FFEFE2);color:#8E4A24;
+  font-size:19px;font-weight:800;letter-spacing:-.02em;text-align:center;line-height:1.3;
+  transition:transform .12s ease, box-shadow .15s ease; -webkit-tap-highlight-color:transparent;
+}
+.upload__btn:active{transform:scale(.99)}
+.upload__btn:focus-within{outline:3px solid #E79B72;outline-offset:2px}
+.upload__ico{font-size:20px;line-height:1}
+.upload--qr{margin-top:2px}
+.upload--qr .upload__thumb{width:72px;min-height:72px;font-size:26px;border-radius:18px}
+.upload--qr .upload__btn{min-height:72px;border-radius:18px;font-size:18px}
+.posbox{margin-top:14px;padding:12px 14px 8px;border-radius:18px;background:#FFF8F1;border:1.5px solid #F4E1D2}
+.posrow{display:flex;align-items:center;gap:10px}
+.posrow span{flex:0 0 auto;font-size:15px;font-weight:800;color:var(--muted)}
+.posrow input[type=range]{flex:1;height:44px;accent-color:#D96C43;margin:0}
+
+.ex{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{
+  display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-height:46px;padding:8px 14px;cursor:pointer;
+  border:1.5px solid #F2D1B8;border-radius:14px;background:linear-gradient(180deg,#FFF6EE,#FFEBDC);color:#8E4A24;
+  font-size:16.5px;font-weight:800;letter-spacing:-.025em;line-height:1.3;text-align:left;word-break:keep-all;
+  box-shadow:0 6px 12px -10px rgba(170,95,55,.5), inset 0 1px 0 rgba(255,255,255,.7);
+  transition:transform .1s ease, background .15s ease, border-color .15s ease; -webkit-tap-highlight-color:transparent;
+}
+.chip:active{transform:translateY(1px) scale(.99)}
+.chip:focus-visible{outline:3px solid #E79B72;outline-offset:2px}
+.chip[aria-pressed="true"]{background:linear-gradient(180deg,#FFDBC3 0%,#FFC7A2 100%);border-color:#E9A077;color:#7C3C1A;box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.chip--mint{border-color:#BFE4D3;background:linear-gradient(180deg,#F1FBF6,#E0F3EA);color:#2F6A53;box-shadow:0 6px 12px -10px rgba(60,120,95,.45), inset 0 1px 0 rgba(255,255,255,.8)}
+
+.preview{
+  background:linear-gradient(180deg,#FFF7EE 0%,#FFEEDE 100%);
+  border:2px solid #F5DAC4;border-radius:28px;padding:18px 14px 16px;box-shadow:var(--shadow-card);
+}
+@media (min-width:560px){.preview{padding:20px 18px 18px}}
+.preview__t{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;font-size:21px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.preview__stage{margin-top:12px;padding:10px;border-radius:22px;background:rgba(255,255,255,.6);border:1.5px solid rgba(240,220,202,.95);box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+@media (min-width:560px){.preview__stage{padding:12px}}
+#cardImg{display:block;width:100%;max-width:400px;height:auto;margin:0 auto;border-radius:16px;box-shadow:0 20px 36px -22px rgba(140,90,60,.5);-webkit-touch-callout:default}
+#cv{display:none}
+.preview__need{margin:10px 2px 0;text-align:center;font-size:16.5px;font-weight:800;color:#A0572F;line-height:1.5}
+.save{
+  display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:62px;margin-top:12px;padding:12px 14px;cursor:pointer;
+  border:none;border-radius:20px;background:linear-gradient(180deg,#E88054 0%,#CD5E32 100%);color:#fff;
+  font-size:20px;font-weight:800;letter-spacing:-.025em;line-height:1.3;
+  box-shadow:0 14px 26px -14px rgba(190,85,45,.8), inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .14s ease, opacity .15s ease, background .15s ease; -webkit-tap-highlight-color:transparent;
+}
+.save:active{transform:scale(.985)}
+.save:focus-visible{outline:3px solid #E79B72;outline-offset:2px}
+.save:disabled{background:linear-gradient(180deg,#ECDDD1 0%,#DCC8B8 100%);color:#9A8575;box-shadow:none;cursor:not-allowed;transform:none}
+.preview__msg{margin:9px 2px 0;text-align:center;font-size:15.5px;font-weight:700;color:#3E7A5F;min-height:1.2em}
+.preview__notes{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.preview__notes li{position:relative;padding-left:24px;font-size:15.5px;line-height:1.5;font-weight:600;color:#7A6455}
+.preview__notes li span{position:absolute;left:0;top:0}
+.preview__file{margin:10px 0 0;text-align:center;font-size:14.5px;font-weight:700;color:#93806F;word-break:break-all}
+.preview__file b{color:#7A6353}
+
+/* ── 카톡 상담 배너 ────────────────────────────────────── */
+.kakao-cta{
+  margin:22px 0 0;padding:22px 16px 18px;border-radius:28px;text-align:center;
+  background:linear-gradient(135deg,#FFF7E6 0%,#FFEFDD 55%,#E9F7EF 100%);
+  border:2px solid #F3D8BF;box-shadow:var(--shadow-card);
+}
+.kakao-cta__ico{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:20px;background:#fff;font-size:32px;box-shadow:0 10px 20px -14px rgba(150,95,65,.5), inset 0 1px 0 #fff}
+.kakao-cta__kicker{margin:10px 0 0;font-size:15px;font-weight:800;color:#A1502A;letter-spacing:-.01em}
+.kakao-cta__title{margin:4px 0 0;font-size:clamp(22px,5.4vw,30px);line-height:1.3;font-weight:800;letter-spacing:-.035em;color:var(--ink)}
+.kakao-cta__lead{margin:8px auto 0;max-width:600px;font-size:16.5px;line-height:1.6;font-weight:600;color:var(--body)}
+.kakao-main{
+  display:flex;align-items:center;justify-content:center;gap:8px;min-height:64px;margin:14px auto 0;max-width:600px;padding:12px 16px;
+  border-radius:20px;border:2px solid #E6C92F;background:linear-gradient(180deg,#FEEB6B 0%,#F7DC3E 100%);color:#3A2A0B;
+  font-size:clamp(17.5px,4.6vw,20px);font-weight:800;letter-spacing:-.03em;line-height:1.3;text-decoration:none;cursor:pointer;
+  box-shadow:0 14px 26px -16px rgba(180,150,20,.85), inset 0 1px 0 rgba(255,255,255,.65);
+  transition:transform .12s ease; -webkit-tap-highlight-color:transparent;
+}
+.kakao-main:active{transform:scale(.985)}
+.kakao-main:focus-visible{outline:3px solid #E79B72;outline-offset:2px}
+.kakao-sub{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:12px}
+.kakao-sub__btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:54px;padding:10px 16px;border-radius:18px;
+  border:2px solid #F1D3BB;background:#fff;color:var(--ink);font-size:17px;font-weight:800;letter-spacing:-.02em;
+  text-decoration:none;box-shadow:var(--shadow-soft); -webkit-tap-highlight-color:transparent;
+}
+.kakao-sub__btn:active{transform:scale(.985)}
+.kakao-sub__btn{cursor:pointer}
+.kakao-sub__btn--copy{border-color:#EFDDA0;background:linear-gradient(180deg,#FFFBE8,#FFF3C9);color:#7A5A14}
+.kakao-sub__btn--card{border-color:#BFE4D3;background:linear-gradient(180deg,#F4FCF8,#E4F5ED);color:#2F6A53}
+.kakao-qr{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px auto 0;max-width:560px;padding:12px 14px;border-radius:22px;background:rgba(255,255,255,.76);border:1.5px solid #F0DDC9}
+.kakao-qr__link{flex:0 0 auto;display:block;padding:7px;border-radius:16px;background:#fff;border:1.5px solid #EBD9C6;box-shadow:0 8px 16px -12px rgba(150,95,65,.45);line-height:0;-webkit-tap-highlight-color:transparent}
+.kakao-qr__link:active{transform:scale(.98)}
+.kakao-qr__link img{display:block;width:112px;height:112px;border-radius:8px}
+.kakao-qr__txt{text-align:left;min-width:0}
+.kakao-qr__t{margin:0;font-size:18px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.kakao-qr__s{margin:4px 0 0;font-size:15px;line-height:1.5;font-weight:600;color:var(--body)}
+.kakao-cta__id{margin:12px 0 0;font-size:15px;font-weight:700;color:#8A6A4F}
+.kakao-cta__id b{color:#A0502A;letter-spacing:.01em}
+
+/* 토스트 */
+.toast{
+  position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(8px);
+  z-index:99;max-width:calc(100vw - 28px);padding:13px 18px;border-radius:18px;
+  background:#E9F7EF;border:2px solid #B7E2CC;color:#235640;font-size:16.5px;font-weight:800;line-height:1.45;text-align:center;
+  box-shadow:0 18px 34px -18px rgba(60,110,85,.6), inset 0 1px 0 rgba(255,255,255,.85);
+  opacity:0;pointer-events:none;transition:opacity .2s ease, transform .2s ease;
+}
+.toast.is-on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* 하단 */
+.foot{margin-top:30px;padding:26px 16px calc(30px + env(safe-area-inset-bottom));text-align:center;background:linear-gradient(180deg,#FFF4E9 0%,#FFEBDD 100%);border-top:1.5px solid #F3DCC8}
+.foot__name{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.foot__name a{text-decoration:none}
+.foot__note{margin:8px auto 0;max-width:600px;font-size:15px;line-height:1.6;color:var(--muted);font-weight:600}
+.noscript{margin:16px 0;padding:14px 16px;border-radius:16px;background:#FFF1E4;border:1.5px solid #F2D1B8;font-weight:700;color:#8E4A24;text-align:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <nav class="topnav" aria-label="바로 가기">
+    <a class="topnav__link" href="https://a01057657410-lgtm.github.io/saju/"><span aria-hidden="true">🏥</span> 꽃길 생활 쉼터</a>
+    <a class="topnav__link" href="https://a01057657410-lgtm.github.io/card/"><span aria-hidden="true">📇</span> 신후선 팀장 명함</a>
+    <a class="topnav__link is-active" href="maker.html#card" aria-current="page"><span aria-hidden="true">🪪</span> 명함 만들기</a>
+  </nav>
+</header>
+
+<main class="page">
+  <h1 class="sr-only">신후선 팀장의 무료 도구 — 실비(실손) 계산기, 상령일 계산기, 모바일 명함 만들기</h1>
+
+  <div class="intro">
+    <p class="intro__t">신후선 팀장의 무료 도구</p>
+    <p class="intro__s">무료 · 가입도 로그인도 없어요 · 넣은 정보는 이 기기에서만 쓰여요</p>
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="무료 도구 메뉴">
+    <button class="tab" id="tab-silbi" role="tab" type="button" aria-selected="false" aria-controls="panel-silbi" tabindex="-1" data-tab="silbi">
+      <span class="tab__ico" aria-hidden="true">🧮</span><span class="tab__t">실비(실손) 계산기</span>
+    </button>
+    <button class="tab" id="tab-sang" role="tab" type="button" aria-selected="false" aria-controls="panel-sang" tabindex="-1" data-tab="sang">
+      <span class="tab__ico" aria-hidden="true">🎂</span><span class="tab__t">상령일 계산기</span>
+    </button>
+    <button class="tab" id="tab-card" role="tab" type="button" aria-selected="true" aria-controls="panel-card" tabindex="0" data-tab="card">
+      <span class="tab__ico" aria-hidden="true">🪪</span><span class="tab__t">모바일 명함 만들기</span>
+    </button>
+  </nav>
+
+  <noscript><p class="noscript">이 무료 도구는 브라우저에서 자바스크립트를 켜야 작동해요.</p></noscript>
+
+  <!-- ──────────────────────────────────────────────────────
+       🧮 실비(실손) 계산기
+  ─────────────────────────────────────────────────────── -->
+  <section class="tabpanel" id="panel-silbi" role="tabpanel" aria-labelledby="tab-silbi" hidden>
+    <div class="phead">
+      <h2 class="phead__title">병원비, 실손보험으로<br><em>얼마나 돌려받을까요?</em></h2>
+      <p class="phead__lead">병원비를 급여·비급여로 나눠 넣고, 실손 세대와 통원·입원을 고르면 예상 보험금과 예상 본인부담금을 바로 계산해 드려요.</p>
+    </div>
+
+    <div class="safe">
+      <div class="safe__in">
+        <span class="safe__ico" aria-hidden="true">🔒</span>
+        <div>
+          <p class="safe__txt">입력하신 병원비는 이 기기 안에서만 계산되며 어디에도 저장되지 않습니다.</p>
+          <p class="safe__sub">서버로 보내지 않아요. 화면을 닫으면 입력한 금액도 사라져요.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="calc-grid">
+      <form class="panel calc-form" id="silbiForm" autocomplete="off" novalidate>
+        <section class="block" aria-labelledby="sb-h1">
+          <h3 class="block__t" id="sb-h1"><span class="block__n">1</span>병원비 넣기</h3>
+          <div class="field">
+            <label class="field__l" for="sbPay">급여 본인부담금 <i>(건강보험 적용 · 영수증의 급여 본인부담금)</i></label>
+            <div class="won-wrap">
+              <input class="inp" id="sbPay" type="text" inputmode="numeric" maxlength="11" placeholder="예: 300,000" autocomplete="off">
+              <span class="won" aria-hidden="true">원</span>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field__l" for="sbNp">비급여 <i>(건강보험 적용이 안 되는 금액)</i></label>
+            <div class="won-wrap">
+              <input class="inp" id="sbNp" type="text" inputmode="numeric" maxlength="11" placeholder="예: 700,000" autocomplete="off">
+              <span class="won" aria-hidden="true">원</span>
+            </div>
+          </div>
+          <p class="block__hint">영수증에서 급여와 비급여를 나눠 적어 주세요. 둘 중 하나만 넣어도 계산돼요.</p>
+        </section>
+
+        <section class="block" aria-labelledby="sb-h2">
+          <h3 class="block__t" id="sb-h2"><span class="block__n">2</span>통원인가요, 입원인가요?</h3>
+          <div class="seg seg--2" id="sbVisit" role="group" aria-label="진료 구분">
+            <button type="button" class="seg__btn is-on" data-visit="out" aria-pressed="true">🏥 통원 (외래·약국)</button>
+            <button type="button" class="seg__btn" data-visit="in" aria-pressed="false">🛏️ 입원</button>
+          </div>
+          <div id="sbTierBox">
+            <p class="field__l" style="margin-top:16px">병원 등급 <i>(통원 공제금액이 달라져요)</i></p>
+            <div class="seg seg--4" id="sbTier" role="group" aria-label="병원 등급">
+              <button type="button" class="seg__btn is-on" data-tier="clinic" aria-pressed="true">의원</button>
+              <button type="button" class="seg__btn" data-tier="hospital" aria-pressed="false">병원</button>
+              <button type="button" class="seg__btn" data-tier="general" aria-pressed="false">종합병원</button>
+              <button type="button" class="seg__btn" data-tier="tertiary" aria-pressed="false">상급종합</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" aria-labelledby="sb-h3">
+          <h3 class="block__t" id="sb-h3"><span class="block__n">3</span>가입한 실손 세대</h3>
+          <div class="gens" id="sbGen" role="radiogroup" aria-label="실손 세대">
+            <button type="button" class="gen" role="radio" aria-checked="false" data-gen="g1">
+              <span class="gen__radio" aria-hidden="true"></span>
+              <span class="gen__txt"><span class="gen__name">1세대 구실손 <small>2009년 9월 이전</small></span><span class="gen__desc">급여·비급여 100% (상품별 차이)</span></span>
+            </button>
+            <button type="button" class="gen" role="radio" aria-checked="false" data-gen="g2">
+              <span class="gen__radio" aria-hidden="true"></span>
+              <span class="gen__txt"><span class="gen__name">2세대 표준화 <small>2009년 10월 ~ 2017년 3월</small></span><span class="gen__desc">급여 90% · 비급여 80~90%</span></span>
+            </button>
+            <button type="button" class="gen" role="radio" aria-checked="false" data-gen="g3">
+              <span class="gen__radio" aria-hidden="true"></span>
+              <span class="gen__txt"><span class="gen__name">3세대 착한실손 <small>2017년 4월 ~ 2021년 6월</small></span><span class="gen__desc">급여 90% · 비급여 80%</span></span>
+            </button>
+            <button type="button" class="gen" role="radio" aria-checked="true" data-gen="g4">
+              <span class="gen__radio" aria-hidden="true"></span>
+              <span class="gen__txt"><span class="gen__name">4세대 실손 <small>2021년 7월 이후</small></span><span class="gen__desc">급여 80% · 비급여 70%</span></span>
+            </button>
+          </div>
+          <p class="block__hint">보험증권(증서)에 적힌 가입 시기로 세대를 고를 수 있어요.</p>
+        </section>
+      </form>
+
+      <aside class="calc-side" aria-label="실비 계산 결과">
+        <section class="result" id="sbRes" aria-live="polite">
+          <div class="res-empty">
+            <span class="res-empty__ico" aria-hidden="true">🧾</span>
+            <p class="res-empty__t">급여나 비급여 금액을 넣으면<br>여기에 결과가 나와요.</p>
+            <p class="res-empty__s">금액은 이 기기 안에서만 계산돼요.</p>
+          </div>
+        </section>
+        <p class="disclaim">※ 위 금액은 세대별 대표 약관으로 계산한 <b>예상 금액</b>이에요. 실제 지급액은 가입하신 보험사의 약관·특약(비급여 3대 특약 등)·자기부담 조건·한도에 따라 달라질 수 있습니다.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ──────────────────────────────────────────────────────
+       🎂 상령일 계산기
+  ─────────────────────────────────────────────────────── -->
+  <section class="tabpanel" id="panel-sang" role="tabpanel" aria-labelledby="tab-sang" hidden>
+    <div class="phead">
+      <h2 class="phead__title">내 보험나이와<br><em>다음 상령일</em>은 언제일까요?</h2>
+      <p class="phead__lead">생년월일만 넣으면 만 나이, 지금 보험나이, 다음 상령일 날짜와 남은 날짜를 바로 계산해 드려요.</p>
+    </div>
+
+    <div class="safe">
+      <div class="safe__in">
+        <span class="safe__ico" aria-hidden="true">🔒</span>
+        <div>
+          <p class="safe__txt">입력하신 생년월일은 이 기기 안에서만 계산되며 어디에도 저장되지 않습니다.</p>
+          <p class="safe__sub">서버로 보내지 않아요. 화면을 닫으면 입력한 생년월일도 사라져요.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="calc-grid">
+      <form class="panel calc-form" id="sangForm" autocomplete="off" novalidate>
+        <section class="block" aria-labelledby="sn-h1">
+          <h3 class="block__t" id="sn-h1"><span class="block__n">1</span>생년월일 넣기</h3>
+          <div class="field">
+            <label class="field__l" for="sangBirth">생년월일 8자리 <i>(주민등록상 생년월일)</i></label>
+            <input class="inp" id="sangBirth" type="text" inputmode="numeric" maxlength="10" placeholder="예: 1972-02-11" autocomplete="off">
+            <p class="block__hint" id="sangMsg">숫자 8자리만 넣으면 자동으로 연-월-일을 맞춰 드려요. (예: 19720211)</p>
+          </div>
+        </section>
+        <section class="block" aria-labelledby="sn-h2">
+          <h3 class="block__t" id="sn-h2"><span class="block__n">2</span>계산 기준</h3>
+          <p class="sang-today" id="sangBasis" style="font-size:17px;font-weight:700;color:var(--body)">오늘 날짜를 기준으로 계산해요.</p>
+          <ul class="sang-notes">
+            <li>상령일은 생일에서 정확히 6개월 뒤인 날이에요. 그날부터 보험나이가 한 살 올라가요.</li>
+            <li>직전 생일부터 6개월이 지나지 않았으면 만 나이를, 6개월 이상 지났으면 만 나이에 1을 더한 나이를 보험나이로 써요.</li>
+            <li>생명·손해보험의 인보험은 보험나이를 쓰고, 자동차보험은 만 나이를 써요. 상품·약관에 따라 다를 수 있어요.</li>
+          </ul>
+        </section>
+      </form>
+
+      <aside class="calc-side" aria-label="상령일 계산 결과">
+        <section class="result" id="sangRes" aria-live="polite">
+          <div class="res-empty">
+            <span class="res-empty__ico" aria-hidden="true">🎂</span>
+            <p class="res-empty__t">생년월일을 넣으면<br>여기에 결과가 나와요.</p>
+            <p class="res-empty__s">생년월일은 이 기기 안에서만 계산돼요.</p>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ──────────────────────────────────────────────────────
+       🪪 모바일 명함 만들기
+  ─────────────────────────────────────────────────────── -->
+  <section class="tabpanel" id="panel-card" role="tabpanel" aria-labelledby="tab-card">
+    <div class="phead">
+      <h2 class="phead__title">휴대폰 화면에 딱 맞는<br><em>모바일 명함</em> 만들기</h2>
+      <p class="phead__lead">사진과 이름, 전화번호만 넣으면 카톡으로 바로 보낼 수 있는 명함 그림이 만들어집니다.</p>
+    </div>
+
+    <div class="safe">
+      <div class="safe__in">
+        <span class="safe__ico" aria-hidden="true">🔒</span>
+        <div>
+          <p class="safe__txt">넣으신 사진·이름·전화번호는 이 기기 안에서만 그림으로 만들어지며 어디에도 저장되지 않습니다.</p>
+          <p class="safe__sub">서버로 보내지 않아요. 저장 버튼을 누를 때만 내 기기에 그림 파일로 저장돼요.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="maker">
+      <form class="panel form" id="cardForm" autocomplete="off" novalidate>
+
+        <section class="block" aria-labelledby="b-color">
+          <h2 class="block__t" id="b-color"><span class="block__n">1</span>명함 색 고르기</h2>
+          <div class="swatches" id="swatches" role="radiogroup" aria-label="명함 색 고르기"></div>
+        </section>
+
+        <section class="block" aria-labelledby="b-photo">
+          <h2 class="block__t" id="b-photo"><span class="block__n">2</span>프로필 사진</h2>
+          <div class="upload">
+            <span class="upload__thumb" id="thumb" aria-hidden="true">📷</span>
+            <label class="upload__btn" for="photo">
+              <span class="upload__ico" aria-hidden="true">👉</span><span id="photoBtnText">사진 고르기</span>
+            </label>
+            <input class="sr-only" id="photo" type="file" accept="image/*">
+          </div>
+          <p class="block__hint" id="photoMsg">얼굴과 상반신이 나온 사진이 잘 어울려요. 넣은 사진은 명함 위쪽에 크게 들어가고, 이 기기 밖으로 나가지 않아요.</p>
+          <div class="posbox" id="posBox" hidden>
+            <label class="field__l" for="pos">사진 위아래 위치 <i>얼굴이 잘리지 않게 맞춰 보세요</i></label>
+            <div class="posrow">
+              <span aria-hidden="true">위</span>
+              <input id="pos" type="range" min="0" max="100" value="25" step="1" aria-label="사진 위아래 위치">
+              <span aria-hidden="true">아래</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" aria-labelledby="b-name">
+          <h2 class="block__t" id="b-name"><span class="block__n">3</span>이름과 직함</h2>
+          <div class="field">
+            <label class="field__l" for="nm">이름 <span class="req">(필수)</span></label>
+            <input class="inp" id="nm" type="text" maxlength="12" placeholder="예: 홍길동" autocomplete="off" enterkeyhint="next">
+          </div>
+          <div class="field">
+            <label class="field__l" for="rank">직함</label>
+            <input class="inp" id="rank" type="text" maxlength="14" value="보험설계사" placeholder="예: 보험설계사" autocomplete="off" enterkeyhint="next">
+            <div class="ex" id="rankQuick">
+              <button type="button" class="chip" data-rank="보험설계사" aria-pressed="false">보험설계사</button>
+              <button type="button" class="chip" data-rank="팀장" aria-pressed="false">팀장</button>
+              <button type="button" class="chip" data-rank="지점장" aria-pressed="false">지점장</button>
+              <button type="button" class="chip" data-rank="본부장" aria-pressed="false">본부장</button>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field__l" for="co">소속·지점 <i>(선택 · 비우면 표시되지 않아요)</i></label>
+            <input class="inp" id="co" type="text" maxlength="26" placeholder="예: ○○보험 ○○지점" autocomplete="off" enterkeyhint="next">
+          </div>
+        </section>
+
+        <section class="block" aria-labelledby="b-cred">
+          <h2 class="block__t" id="b-cred"><span class="block__n">4</span>자격·경력</h2>
+          <label class="field__l" for="cred">자격·경력 <i>(최대 2줄 · 한 줄에 하나씩)</i></label>
+          <textarea class="inp" id="cred" rows="2" maxlength="70" placeholder="예: 손해보험·생명보험 설계사 자격&#10;보험 경력 15년 이상"></textarea>
+          <div class="ex" id="credQuick"></div>
+          <p class="block__hint">실제로 가진 자격과 경력만 적어 주세요. <strong>○ 자리는 숫자로 바꿔 주세요.</strong> 두 줄이 가득 찬 뒤 다른 버튼을 누르면 마지막 줄이 바뀌어요.</p>
+        </section>
+
+        <section class="block" aria-labelledby="b-contact">
+          <h2 class="block__t" id="b-contact"><span class="block__n">5</span>연락처</h2>
+          <div class="field">
+            <label class="field__l" for="tel">전화번호 <span class="req">(필수)</span></label>
+            <input class="inp" id="tel" type="tel" inputmode="tel" maxlength="17" placeholder="010-0000-0000" autocomplete="off" enterkeyhint="next">
+          </div>
+          <div class="field">
+            <label class="field__l" for="kid">카카오톡 ID <i>(선택)</i></label>
+            <input class="inp" id="kid" type="text" maxlength="24" placeholder="예: iooo71" autocomplete="off" enterkeyhint="done">
+            <p class="block__hint">고객이 카톡에서 그대로 검색할 수 있게 적어 주세요. 비워 두면 명함에 나오지 않아요.</p>
+          </div>
+          <div class="field">
+            <label class="field__l" for="qrFile">상담 QR 이미지 <i>(선택 · 넣으면 명함 오른쪽 아래에 '카톡 1:1 상담 QR'로 들어가요)</i></label>
+            <div class="upload upload--qr">
+              <span class="upload__thumb upload__thumb--qr" id="qrThumb" aria-hidden="true">▦</span>
+              <label class="upload__btn upload__btn--sm" for="qrFile">
+                <span class="upload__ico" aria-hidden="true">👉</span><span id="qrBtnText">QR 이미지 고르기</span>
+              </label>
+              <input class="sr-only" id="qrFile" type="file" accept="image/*">
+            </div>
+            <p class="block__hint" id="qrMsg">오픈채팅·상담 링크 QR을 넣으면 명함 오른쪽 아래에 들어가요. 비워 두면 QR 없이 만들어져요.</p>
+          </div>
+        </section>
+
+        <section class="block" aria-labelledby="b-quote">
+          <h2 class="block__t" id="b-quote"><span class="block__n">6</span>한마디</h2>
+          <label class="field__l" for="quote">한마디 <i>(최대 2줄)</i></label>
+          <textarea class="inp" id="quote" rows="2" maxlength="90">가입부터 보험금 청구까지
+옆에서 챙겨 드립니다.</textarea>
+          <div class="ex" id="quoteQuick"></div>
+          <p class="block__hint">‘최저 보험료’, ‘무조건 보상’, ‘100% 지급’처럼 부풀리거나 단정하는 말은 넣지 마세요.</p>
+        </section>
+
+        <section class="block" aria-labelledby="b-when">
+          <h2 class="block__t" id="b-when"><span class="block__n">7</span>이럴 때 연락 주세요</h2>
+          <label class="field__l" for="when">이럴 때 연락 주세요 <i>(한 줄에 하나, 최대 3줄)</i></label>
+          <textarea class="inp" id="when" rows="3" maxlength="60">보험금 청구할 때
+보험료가 부담될 때
+가족 보험 정리할 때</textarea>
+          <div class="ex" id="whenQuick"></div>
+          <p class="block__hint">세 줄을 모두 지우면 이 칸은 명함에서 빠져요.</p>
+        </section>
+
+      </form>
+
+      <aside class="preview-col" aria-label="명함 미리보기와 저장">
+        <section class="preview">
+          <h2 class="preview__t"><span aria-hidden="true">👀</span> 실시간 미리보기</h2>
+          <div class="preview__stage">
+            <canvas id="cv" width="1080" height="1920" hidden aria-hidden="true"></canvas>
+            <img id="cardImg" alt="모바일 명함 미리보기" width="1080" height="1920" hidden>
+          </div>
+          <p class="preview__need" id="need">이름과 전화번호를 넣으면 저장할 수 있어요.</p>
+          <button class="save" id="save" type="button" disabled>👉 명함 이미지 저장하기</button>
+          <p class="preview__msg" id="savedMsg" aria-live="polite"></p>
+          <ul class="preview__notes">
+            <li><span aria-hidden="true">📱</span>카톡 안에서 열었다면 위 명함 그림을 꾹 눌러 저장하세요.</li>
+            <li><span aria-hidden="true">🖼️</span>1080 × 1920 고화질 PNG로 만들어져요.</li>
+          </ul>
+          <p class="preview__file">파일 이름: <b id="fileName">모바일_명함.png</b></p>
+        </section>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ──────────────────────────────────────────────────────
+       💬 신후선 팀장 카톡 상담 배너
+  ─────────────────────────────────────────────────────── -->
+  <section class="kakao-cta" aria-labelledby="kakao-title">
+    <span class="kakao-cta__ico" aria-hidden="true">💬</span>
+    <p class="kakao-cta__kicker">신후선 팀장 카톡 상담</p>
+    <h2 class="kakao-cta__title" id="kakao-title">궁금한 점은 카톡으로 편하게 물어보세요</h2>
+    <p class="kakao-cta__lead">버튼을 누르면 카카오톡 1:1 오픈채팅이 바로 열려요. 전화나 모바일 명함으로도 바로 연결돼요.</p>
+    <!-- ▼ 1:1 카카오톡 오픈채팅 주소입니다. 링크가 바뀌면 이 href만 바꾸면 됩니다. -->
+    <a class="kakao-main" id="kakaoMain" href="https://open.kakao.com/o/stQCtiZi" target="_blank" rel="noopener" data-kakao-id="iooo71">
+      <span aria-hidden="true">💬</span> 신후선 팀장 카톡 상담 바로 연결
+    </a>
+    <div class="kakao-sub">
+      <a class="kakao-sub__btn kakao-sub__btn--call" href="tel:01057657410"><span aria-hidden="true">📞</span> 전화 010-5765-7410</a>
+      <button class="kakao-sub__btn kakao-sub__btn--copy" id="kakaoCopy" type="button" data-kakao-id="iooo71"><span aria-hidden="true">📋</span> 카톡 ID 복사</button>
+      <a class="kakao-sub__btn kakao-sub__btn--card" href="https://a01057657410-lgtm.github.io/card/"><span aria-hidden="true">📇</span> 모바일 명함 보기 ↗</a>
+    </div>
+    <div class="kakao-qr">
+      <a class="kakao-qr__link" href="https://open.kakao.com/o/stQCtiZi" target="_blank" rel="noopener" aria-label="신후선 팀장 카카오톡 1:1 오픈채팅 QR코드 — 눌러서 바로 연결">
+        <img src="assets/kakao-qr.png" alt="신후선 팀장 카카오톡 1:1 오픈채팅 QR코드" width="112" height="112" loading="lazy">
+      </a>
+      <div class="kakao-qr__txt">
+        <p class="kakao-qr__t">QR로도 연결돼요</p>
+        <p class="kakao-qr__s">휴대폰 카메라로 QR을 찍거나, QR을 눌러도 카톡 1:1 상담으로 연결돼요.</p>
+      </div>
+    </div>
+    <p class="kakao-cta__id">카톡 ID: <b>iooo71</b> · 보조로 복사해 카톡 검색창에 붙여넣어도 돼요</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="foot__name"><a href="tel:01057657410">신후선 팀장 · 010-5765-7410</a></p>
+  <p class="foot__note">이 무료 도구는 신후선 팀장이 만든 것이에요. 넣으신 사진·이름·전화번호·금액·생년월일은 어디에도 전송·저장되지 않습니다.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(function(){
+'use strict';
+function $(id){return document.getElementById(id)}
+function $$(sel,root){return Array.prototype.slice.call((root||document).querySelectorAll(sel))}
+
+/* ════════════════════════════════════════════════════════
+   도구 탭 전환
+   ════════════════════════════════════════════════════════ */
+var tabs=$$('.tab'), panels=$$('.tabpanel');
+var tabIds=tabs.map(function(t){return t.getAttribute('data-tab')});
+function showTab(id, updateHash){
+  if(tabIds.indexOf(id)<0) id='card';
+  tabs.forEach(function(t){
+    var on=t.getAttribute('data-tab')===id;
+    t.setAttribute('aria-selected', on?'true':'false');
+    t.tabIndex=on?0:-1;
+  });
+  panels.forEach(function(p){ p.hidden = (p.id !== 'panel-'+id); });
+  if(updateHash){
+    try{ history.replaceState(null,'', location.pathname + location.search + '#'+id); }
+    catch(e){ location.hash=id; }
+  }
+  if(id==='card'){ schedule(); }
+}
+tabs.forEach(function(t){
+  t.addEventListener('click', function(){ showTab(t.getAttribute('data-tab'), true); });
+  t.addEventListener('keydown', function(e){
+    var i=tabs.indexOf(t), n=-1;
+    if(e.key==='ArrowRight'||e.key==='ArrowDown') n=(i+1)%tabs.length;
+    else if(e.key==='ArrowLeft'||e.key==='ArrowUp') n=(i-1+tabs.length)%tabs.length;
+    else if(e.key==='Home') n=0;
+    else if(e.key==='End') n=tabs.length-1;
+    if(n>=0){ e.preventDefault(); tabs[n].focus(); showTab(tabs[n].getAttribute('data-tab'), true); }
+  });
+});
+window.addEventListener('hashchange', function(){
+  var h=(location.hash||'').replace('#','');
+  if(tabIds.indexOf(h)>=0) showTab(h, false);
+});
+
+/* ════════════════════════════════════════════════════════
+   🧮 실비(실손) 계산기
+   - 세대별 대표 약관 기준의 예상 금액. 기준은 꽃길 생활 쉼터 실비 계산기와 같다.
+   ════════════════════════════════════════════════════════ */
+var sbState={visit:'out', tier:'clinic', gen:'g4'};
+var SB_TIER={clinic:'의원', hospital:'병원', general:'종합병원', tertiary:'상급종합병원'};
+var SB_MIN23={clinic:10000, hospital:10000, general:15000, tertiary:20000};
+var SB_MIN45={clinic:10000, hospital:10000, general:20000, tertiary:20000};
+var SB_GEN_NAME={g1:'1세대 구실손', g2:'2세대 표준화', g3:'3세대 착한실손', g4:'4세대 실손'};
+function won(n){ n=Math.round(Number(n)||0); return n.toLocaleString('ko-KR')+'원'; }
+function wonNum(n){ return Math.round(Number(n)||0).toLocaleString('ko-KR'); }
+function sbRead(el){ var d=String(el&&el.value||'').replace(/\D/g,'').slice(0,9); return d? Math.min(100000000, Number(d)) : 0; }
+function sbFormat(el){ var d=String(el.value||'').replace(/\D/g,'').slice(0,9); el.value = d? Number(d).toLocaleString('ko-KR') : ''; }
+
+function sbCalc(gen, s){
+  var pay=s.pay, np=s.np, total=pay+np, out=s.visit==='out', tier=s.tier;
+  if(gen==='g1'){
+    return [{pay:total, self:0, basis:'급여·비급여 100% (손해보험사 기준)',
+      notes:[ out
+        ? '상품마다 달라요. 통원 5천~1만 원 공제와 회당·연간 한도는 가입하신 증권을 확인하세요.'
+        : '상품마다 달라요. 생명보험사 상품은 80% 보상이 많아요. 입원 한도·자기부담도 상품별이에요.' ]}];
+  }
+  if(gen==='g2'){
+    var a, b;
+    if(out){
+      var dedA=SB_MIN23[tier];
+      var pA=Math.max(0, total-dedA), noteA='';
+      if(pA>250000){ pA=250000; noteA='외래 25만 원 한도를 적용했어요.'; }
+      a={pay:Math.round(pA), self:0, basis:'급여 90% · 비급여 90% · 통원 공제 '+won(dedA),
+        notes:[ out ? '통원은 병원 등급별 정액(의원·병원 1만, 종합 1만 5천, 상급 2만 원)만 공제해요. 외래 25만·처방조제 5만 원 한도.'
+                     : '' ].concat(noteA?[noteA]:[])};
+      var dedB=Math.max(SB_MIN23[tier], pay*0.10 + np*0.20);
+      var pB=Math.max(0, total-dedB), noteB='';
+      if(pB>250000){ pB=250000; noteB='외래 25만 원 한도를 적용했어요.'; }
+      b={pay:Math.round(pB), self:0, basis:'급여 90% · 비급여 80% · 통원 공제 '+won(Math.round(dedB)),
+        notes:[ '정액 공제와 자기부담(급여 10% + 비급여 20%) 중 큰 금액을 빼요. 외래 25만·처방조제 5만 원 한도.' ].concat(noteB?[noteB]:[])};
+    }else{
+      a={pay:Math.round(pay*0.90 + np*0.90), self:0, basis:'급여 90% · 비급여 90% · 입원 자기부담 10%',
+        notes:['입원 자기부담이 연 200만 원을 넘으면 초과분을 더 돌려받아요(입원·통원 합산 연 5,000만 원 한도).']};
+      b={pay:Math.round(pay*0.90 + np*0.80), self:0, basis:'급여 90% · 비급여 80% · 입원 자기부담 급여 10%·비급여 20%',
+        notes:['입원 자기부담이 연 200만 원을 넘으면 초과분을 더 돌려받아요(입원·통원 합산 연 5,000만 원 한도).']};
+    }
+    a.self=Math.max(0, total-a.pay); b.self=Math.max(0, total-b.pay);
+    a.name='본인부담 10%형'; a.sub='선택형Ⅰ'; a.key='a';
+    b.name='급여 10%·비급여 20%형'; b.sub='선택형Ⅱ'; b.key='b';
+    a.notes=a.notes.filter(Boolean); b.notes=b.notes.filter(Boolean);
+    return [a, b];
+  }
+  if(gen==='g3'){
+    if(out){
+      var ded3=Math.max(SB_MIN23[tier], pay*0.10 + np*0.20);
+      var p3=Math.max(0, total-ded3), lim3='';
+      if(p3>250000){ p3=250000; lim3='외래 25만 원 한도를 적용했어요.'; }
+      p3=Math.round(p3);
+      return [{pay:p3, self:Math.max(0, total-p3), basis:'급여 90% · 비급여 80% · 통원 공제 '+won(Math.round(ded3)),
+        notes:[ '공제금액(의원·병원 1만, 종합 1만 5천, 상급 2만 원)과 자기부담(급여 10%·비급여 20%) 중 큰 금액을 빼요. 외래 25만·처방조제 5만 원 한도.',
+                '도수치료·주사·MRI는 3대 비급여 특약(70%)으로 따로 봐야 해요.' ].concat(lim3?[lim3]:[])}];
+    }
+    var p3i=Math.round(pay*0.90 + np*0.80);
+    return [{pay:p3i, self:Math.max(0, total-p3i), basis:'급여 90% · 비급여 80% · 입원 자기부담 급여 10%·비급여 20%',
+      notes:['입원 자기부담이 연 200만 원을 넘으면 초과분을 더 돌려받아요. 입원·통원 합산 연 5,000만 원 한도로 계산했어요.']}];
+  }
+  /* 4세대 실손 */
+  if(out){
+    var dp4=pay>0 ? Math.max(pay*0.20, SB_MIN45[tier]) : 0;
+    var dn4=np>0 ? Math.max(np*0.30, 30000) : 0;
+    var pg4=Math.max(0, pay-dp4), pn4=Math.max(0, np-dn4), hit4=false;
+    if(pg4>200000){ pg4=200000; hit4=true; }
+    if(pn4>200000){ pn4=200000; hit4=true; }
+    var p4=Math.round(pg4+pn4), bits4=[];
+    if(pay>0) bits4.push('급여 '+won(Math.round(dp4)));
+    if(np>0) bits4.push('비급여 '+won(Math.round(dn4)));
+    return [{pay:p4, self:Math.max(0, total-p4),
+      basis:'급여 80% · 비급여 70%'+(bits4.length?' · 통원 공제 '+bits4.join(' + '):''),
+      notes:[ '급여 20%·비급여 30% 자기부담과 최소 공제(급여 1만·2만, 비급여 3만 원) 중 큰 금액을 빼요. 급여·비급여 각 1회 20만 원 한도(비급여 연 100회).',
+              '도수치료·체외충격파·비급여 주사제 등 3대 비급여는 특약 한도를 확인하세요.' ].concat(hit4?['급여·비급여 20만 원 한도를 적용했어요.']:[])}];
+  }
+  var p4i=Math.round(pay*0.80 + np*0.70);
+  return [{pay:p4i, self:Math.max(0, total-p4i), basis:'급여 80% · 비급여 70% · 입원 자기부담 급여 20%·비급여 30%',
+    notes:['급여 입원은 연 자기부담 200만 원 초과분을 더 돌려받아요. 입원·통원 합산 연 5,000만 원 한도로 계산했어요.']}];
+}
+
+function renderSilbi(){
+  var box=$('sbRes');
+  if(!box) return;
+  var pay=sbRead($('sbPay')), np=sbRead($('sbNp')), total=pay+np;
+  if(!total){
+    box.innerHTML='<div class="res-empty"><span class="res-empty__ico" aria-hidden="true">🧾</span>'+
+      '<p class="res-empty__t">급여나 비급여 금액을 넣으면<br>여기에 결과가 나와요.</p>'+
+      '<p class="res-empty__s">금액은 이 기기 안에서만 계산돼요.</p></div>';
+    return;
+  }
+  var gen=sbState.gen;
+  var results=sbCalc(gen, {pay:pay, np:np, visit:sbState.visit, tier:sbState.tier});
+  var html='';
+  html+='<p class="res-kicker">'+SB_GEN_NAME[gen]+' · '+(sbState.visit==='out' ? '통원 · '+SB_TIER[sbState.tier] : '입원')+'</p>';
+  html+='<p class="res-sum">병원비 합계 <b>'+won(total)+'</b></p>';
+  html+='<p class="res-split">급여 '+won(pay)+' · 비급여 '+won(np)+'</p>';
+  if(gen==='g2'){
+    html+='<p class="res-g2note">2세대는 자기부담형이 두 가지라서 둘 다 계산했어요. 보험증권에 적힌 유형을 확인해 보세요.</p>';
+  }
+  results.forEach(function(r){
+    html+='<div class="res-card">';
+    if(gen==='g2'){
+      html+='<p class="res-variant">'+(r.key==='a'?'① ':'② ')+r.name+'<small>'+r.sub+'</small></p>';
+    }
+    html+='<p class="res-card__k">예상 보험금</p>';
+    html+='<p class="res-card__pay"><b>'+wonNum(r.pay)+'</b><span>원</span></p>';
+    html+='<p class="res-card__self">예상 본인부담금 <b>'+won(r.self)+'</b></p>';
+    html+='<p class="res-card__basis">'+r.basis+'</p>';
+    if(r.notes && r.notes.length){
+      html+='<ul class="res-card__notes">'+r.notes.map(function(n){return '<li>'+n+'</li>'}).join('')+'</ul>';
+    }
+    html+='</div>';
+  });
+  box.innerHTML=html;
+}
+
+(function initSilbi(){
+  var payEl=$('sbPay'), npEl=$('sbNp');
+  if(!payEl) return;
+  [payEl, npEl].forEach(function(el){
+    el.addEventListener('input', function(){ sbFormat(el); renderSilbi(); });
+  });
+  $$('#sbVisit .seg__btn').forEach(function(b){
+    b.addEventListener('click', function(){
+      sbState.visit=b.getAttribute('data-visit');
+      $$('#sbVisit .seg__btn').forEach(function(x){
+        var on=x===b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on?'true':'false');
+      });
+      $('sbTierBox').hidden = (sbState.visit!=='out');
+      renderSilbi();
+    });
+  });
+  $$('#sbTier .seg__btn').forEach(function(b){
+    b.addEventListener('click', function(){
+      sbState.tier=b.getAttribute('data-tier');
+      $$('#sbTier .seg__btn').forEach(function(x){
+        var on=x===b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on?'true':'false');
+      });
+      renderSilbi();
+    });
+  });
+  $$('#sbGen .gen').forEach(function(b){
+    b.addEventListener('click', function(){
+      sbState.gen=b.getAttribute('data-gen');
+      $$('#sbGen .gen').forEach(function(x){ x.setAttribute('aria-checked', String(x===b)); });
+      renderSilbi();
+    });
+  });
+  renderSilbi();
+})();
+
+/* ════════════════════════════════════════════════════════
+   🎂 상령일 계산기 (보험나이)
+   - 상령일 = 생일 + 6개월. 상령일이 지나면 보험나이 = 만 나이 + 1.
+   ════════════════════════════════════════════════════════ */
+var WD=['일요일','월요일','화요일','수요일','목요일','금요일','토요일'];
+function daysInMonth(y, m0){ return new Date(y, m0+1, 0).getDate(); }
+function addMonthsClamp(d, months){
+  var m=d.getMonth()+months, y=d.getFullYear()+Math.floor(m/12);
+  var mm=((m%12)+12)%12;
+  return new Date(y, mm, Math.min(d.getDate(), daysInMonth(y, mm)));
+}
+function anniversaryOf(birth, year){
+  var m=birth.getMonth();
+  return new Date(year, m, Math.min(birth.getDate(), daysInMonth(year, m)));
+}
+function dateOnly(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+function ymdKo(d){ return d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일'; }
+function calcSang(birth, today){
+  var y=today.getFullYear();
+  var age=y-birth.getFullYear();
+  var annivThis=anniversaryOf(birth, y);
+  if(today < annivThis) age--;
+  var latestBirthday, nextBirthday;
+  if(today >= annivThis){ latestBirthday=annivThis; nextBirthday=anniversaryOf(birth, y+1); }
+  else { latestBirthday=anniversaryOf(birth, y-1); nextBirthday=annivThis; }
+  var latestSang=addMonthsClamp(latestBirthday, 6);
+  var nextSang=addMonthsClamp(nextBirthday, 6);
+  var increased = today >= latestSang;
+  var insuranceAge = age + (increased ? 1 : 0);
+  var nextDate = increased ? nextSang : latestSang;
+  var t0=dateOnly(today);
+  var dday=Math.round((nextDate - t0)/86400000);
+  return { age:age, insuranceAge:insuranceAge, nextDate:nextDate, dday:dday, latestSang:latestSang, isSangToday: t0.getTime()===latestSang.getTime() };
+}
+function parseBirth(raw){
+  if(raw.length!==8) return null;
+  var y=Number(raw.slice(0,4)), m=Number(raw.slice(4,6)), d=Number(raw.slice(6,8));
+  if(y<1900 || m<1 || m>12 || d<1) return null;
+  if(d>daysInMonth(y, m-1)) return null;
+  return new Date(y, m-1, d);
+}
+function renderSang(){
+  var box=$('sangRes'), el=$('sangBirth'), msg=$('sangMsg');
+  if(!box) return;
+  var today=new Date();
+  if($('sangBasis')) $('sangBasis').textContent='오늘 '+ymdKo(today)+' ('+WD[today.getDay()]+') 기준으로 계산해요.';
+  var raw=String(el.value||'').replace(/\D/g,'');
+  function placeholder(txt){
+    box.innerHTML='<div class="res-empty"><span class="res-empty__ico" aria-hidden="true">🎂</span>'+
+      '<p class="res-empty__t">'+(txt||'생년월일을 넣으면<br>여기에 결과가 나와요.')+'</p>'+
+      '<p class="res-empty__s">생년월일은 이 기기 안에서만 계산돼요.</p></div>';
+  }
+  if(!raw){ msg.textContent='숫자 8자리만 넣으면 자동으로 연-월-일을 맞춰 드려요. (예: 19720211)'; msg.style.color=''; placeholder(); return; }
+  if(raw.length<8){ msg.textContent='생년월일 8자리를 모두 넣어 주세요.'; msg.style.color='#BC5229'; placeholder('생년월일 8자리를 모두 채워 주세요.'); return; }
+  var birth=parseBirth(raw);
+  if(!birth){ msg.textContent='없는 날짜예요. 생년월일을 다시 확인해 주세요.'; msg.style.color='#BC5229'; placeholder('생년월일을 다시 확인해 주세요.'); return; }
+  if(birth > dateOnly(today)){ msg.textContent='생년월일이 오늘보다 뒤예요. 다시 확인해 주세요.'; msg.style.color='#BC5229'; placeholder('생년월일을 다시 확인해 주세요.'); return; }
+  msg.textContent='오늘 '+ymdKo(today)+' 기준으로 계산했어요.'; msg.style.color='';
+  var r=calcSang(birth, today);
+  var nd=r.nextDate;
+  var isLeapNote = (birth.getMonth()===1 && birth.getDate()===29);
+  var html='';
+  html+='<p class="sang-today">'+ymdKo(today)+' ('+WD[today.getDay()]+') 기준</p>';
+  if(r.isSangToday){
+    html+='<p class="sang-flag">🌟 오늘이 상령일이에요! 오늘부터 보험나이가 '+r.insuranceAge+'세로 올랐어요.</p>';
+  }
+  html+='<div class="sang-top">';
+  html+='<div class="sang-mini"><span>만 나이</span><b>'+r.age+'<small>세</small></b></div>';
+  html+='<div class="sang-main"><span>지금 보험나이</span><b>'+r.insuranceAge+'<small>세</small></b></div>';
+  html+='</div>';
+  html+='<div class="sang-next">';
+  html+='<p class="sang-next__k">다음 상령일</p>';
+  html+='<p class="sang-next__d">'+ymdKo(nd)+' <small>('+WD[nd.getDay()]+')</small></p>';
+  html+='<p class="sang-next__dd">D-'+r.dday+' <small>'+r.dday+'일 남았어요</small></p>';
+  html+='</div>';
+  html+='<p class="sang-note">'+ymdKo(nd)+'부터 보험나이 <b>'+(r.insuranceAge+1)+'세</b>가 돼요.</p>';
+  html+='<ul class="sang-notes">';
+  html+='<li>상령일은 생일에서 정확히 6개월 뒤인 날이에요. 그날부터 보험나이가 한 살 올라가요.</li>';
+  html+='<li>직전 생일부터 6개월이 지나지 않았으면 만 나이, 6개월 이상 지났으면 만 나이 + 1살이 보험나이예요.</li>';
+  html+='<li>생명·손해보험의 인보험은 보험나이를 쓰고 자동차보험은 만 나이를 써요. 상품·약관에 따라 다를 수 있어요.</li>';
+  if(isLeapNote) html+='<li>2월 29일생은 생일이 없는 해에 2월 28일을 생일로 계산했어요.</li>';
+  html+='</ul>';
+  box.innerHTML=html;
+}
+(function initSang(){
+  var el=$('sangBirth');
+  if(!el) return;
+  el.addEventListener('input', function(){
+    var d=String(el.value||'').replace(/\D/g,'').slice(0,8), out=d;
+    if(d.length>4) out=d.slice(0,4)+'-'+d.slice(4);
+    if(d.length>6) out=d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6);
+    if(out!==el.value) el.value=out;
+    renderSang();
+  });
+  renderSang();
+})();
+
+/* ════════════════════════════════════════════════════════
+   💬 카톡 상담 배너 (카톡 ID 복사 / open.kakao 링크 연결)
+   ════════════════════════════════════════════════════════ */
+var toastEl=$('toast'), toastTimer=0;
+function showToast(msg){
+  if(!toastEl) return;
+  toastEl.textContent=msg; toastEl.hidden=false;
+  requestAnimationFrame(function(){ toastEl.classList.add('is-on'); });
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){ toastEl.classList.remove('is-on'); setTimeout(function(){ toastEl.hidden=true; }, 220); }, 3400);
+}
+function legacyCopy(text){
+  try{
+    var ta=document.createElement('textarea'); ta.value=text; ta.setAttribute('readonly','');
+    ta.style.position='fixed'; ta.style.top='-1000px'; ta.style.left='0';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+    var ok=document.execCommand('copy'); ta.remove(); return ok;
+  }catch(e){ return false; }
+}
+function copyText(text){
+  if(navigator.clipboard && window.isSecureContext){
+    return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return legacyCopy(text); });
+  }
+  return Promise.resolve(legacyCopy(text));
+}
+(function initKakao(){
+  var copyBtn=$('kakaoCopy'), main=$('kakaoMain');
+  function doCopy(){
+    var kid=(copyBtn && copyBtn.getAttribute('data-kakao-id')) || (main && main.getAttribute('data-kakao-id')) || 'iooo71';
+    copyText(kid).then(function(ok){
+      if(ok) showToast('카톡 ID '+kid+'을 복사했어요. 카카오톡 검색창에 붙여넣어 주세요.');
+      else showToast('복사가 안 되면 카카오톡에서 '+kid+'을 검색해 주세요.');
+    });
+  }
+  if(copyBtn) copyBtn.addEventListener('click', doCopy);
+  if(main) main.addEventListener('click', function(e){
+    var href=main.getAttribute('href')||'';
+    /* open.kakao.com 주소가 있으면 그 링크로 그대로 이동한다 */
+    if(href.indexOf('open.kakao.com')>=0 || /^https?:\/\/(pf\.)?kakao\.com/.test(href)) return;
+    e.preventDefault(); doCopy();
+  });
+})();
+
+/* ════════════════════════════════════════════════════════
+   🪪 모바일 명함 만들기 (Canvas 명함 생성)
+   ════════════════════════════════════════════════════════ */
+var W=1080, H=1920;
+var PHOTO={x:56,y:56,w:968,h:880,r:72};
+var CX=88, CW=904, AREA_TOP=PHOTO.y+PHOTO.h+46, AREA_BOTTOM=1862, AREA=AREA_BOTTOM-AREA_TOP;
+var FONT='"Pretendard Variable", Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+
+var THEMES={
+  cream:{name:'크림 피치',basic:true,bgTop:'#FFF9F2',bgBottom:'#FFEBDE',ink:'#4A3528',soft:'#7A6353',mute:'#BCA899',accent:'#D9734A',accentInk:'#A54A24',tint:'#FFE4D3',line:'#F2DACA',decor:'#FFD9C2',decor2:'#DFF3E9'},
+  mint:{name:'연민트',bgTop:'#F5FCF8',bgBottom:'#E3F6ED',ink:'#2F4A3E',soft:'#4D6B5E',mute:'#A9BFB4',accent:'#3E9E7D',accentInk:'#23705A',tint:'#D3F0E2',line:'#CDE8DB',decor:'#CFEDE0',decor2:'#FFE9D8'},
+  sky:{name:'스카이블루',bgTop:'#F5FAFF',bgBottom:'#E3F0FB',ink:'#2E4254',soft:'#4C6378',mute:'#A6BACB',accent:'#4F92C6',accentInk:'#2C6B9E',tint:'#D4E8F7',line:'#CDE0F0',decor:'#D3E7F7',decor2:'#FFEADB'},
+  sage:{name:'소프트 세이지',bgTop:'#F8FBF4',bgBottom:'#E9F1E3',ink:'#3B4A36',soft:'#586A52',mute:'#ACBBA6',accent:'#6F9566',accentInk:'#4B6E44',tint:'#DFEAD6',line:'#D6E2CC',decor:'#DDE9D4',decor2:'#FFE9D8'},
+  beige:{name:'웜 베이지',bgTop:'#FCF7F0',bgBottom:'#F3E8D9',ink:'#493B2E',soft:'#75624E',mute:'#B8A694',accent:'#B1875C',accentInk:'#7C5A37',tint:'#EFE1CD',line:'#E7D6C0',decor:'#EFE2CF',decor2:'#E3F0E5'},
+  butter:{name:'버터 옐로',bgTop:'#FFFDF1',bgBottom:'#FFF2C9',ink:'#4B3F20',soft:'#77673C',mute:'#C0B27E',accent:'#D1A436',accentInk:'#836410',tint:'#FBEDBC',line:'#EFDFA6',decor:'#FBECB6',decor2:'#E3F2E7'}
+};
+var SW_ORDER=['cream','mint','sky','sage','beige','butter'];
+
+var QUICK={
+  cred:['손해보험·생명보험 설계사 자격','보험 경력 ○년','자동차·상해 사고 보상 지원'],
+  quote:[
+    {label:'가입부터 보험금 청구까지',value:'가입부터 보험금 청구까지\n옆에서 챙겨 드립니다.'},
+    {label:'어려운 약관, 쉬운 말로',value:'어려운 약관, 쉬운 말로\n풀어 드립니다.'},
+    {label:'사소한 것도 편하게 물어보세요',value:'사소한 것도 편하게 물어보세요.\n작은 궁금증도 환영합니다.'}
+  ],
+  when:[
+    {label:'기본 문구로',value:'보험금 청구할 때\n보험료가 부담될 때\n가족 보험 정리할 때'},
+    {label:'사고·청구 문구로',value:'자동차 사고 났을 때\n보험금 청구가 막힐 때\n못 받은 보험금이 있을 때'}
+  ]
+};
+
+var cv=$('cv'), ctx=cv.getContext('2d');
+var cardImg=$('cardImg'), saveBtn=$('save'), needEl=$('need'), savedMsg=$('savedMsg'), fileNameEl=$('fileName');
+var nmEl=$('nm'), rankEl=$('rank'), coEl=$('co'), credEl=$('cred'), telEl=$('tel'), kidEl=$('kid'), quoteEl=$('quote'), whenEl=$('when'), posEl=$('pos');
+var photoInput=$('photo'), thumbEl=$('thumb'), posBox=$('posBox'), photoBtnText=$('photoBtnText'), photoMsg=$('photoMsg');
+var qrInput=$('qrFile'), qrThumb=$('qrThumb'), qrBtnText=$('qrBtnText'), qrMsg=$('qrMsg');
+
+var theme='cream';
+var img=null, photoURL=null;
+var qrImg=null, qrURL=null;
+var seq=0, debTimer=0;
+var composing=false;
+
+function val(el){return (el.value||'').trim()}
+function linesOf(el,n){
+  return (el.value||'').split('\n').map(function(s){return s.trim()}).filter(Boolean).slice(0,n);
+}
+function hexA(hex,a){
+  var h=hex.replace('#','');
+  if(h.length===3) h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+  var r=parseInt(h.slice(0,2),16), g=parseInt(h.slice(2,4),16), b=parseInt(h.slice(4,6),16);
+  return 'rgba('+r+','+g+','+b+','+a+')';
+}
+function font(weight,size){return weight+' '+size+'px '+FONT}
+function rr(x,y,w,h,r){
+  r=Math.min(r,w/2,h/2);
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);
+  ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+}
+function telFmt(s){
+  var raw=String(s||'').trim();
+  var d=raw.replace(/[^0-9+]/g,'');
+  if(d.indexOf('+82')===0) d='0'+d.slice(3);
+  d=d.replace(/\D/g,'');
+  if(/^01\d{8,9}$/.test(d)){
+    return d.length===11 ? d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7) : d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6);
+  }
+  if(/^02\d{7,9}$/.test(d)) return d.length>=10 ? d.slice(0,2)+'-'+d.slice(2,d.length-4)+'-'+d.slice(-4) : d;
+  if(/^0\d{8,10}$/.test(d)) return d.length>=10 ? d.slice(0,3)+'-'+d.slice(3,d.length-4)+'-'+d.slice(-4) : d;
+  return raw;
+}
+function kakaoText(s){
+  var v=String(s||'').trim();
+  if(!v) return '';
+  if(/카톡|카카오|:/.test(v)) return v;
+  return '카톡 ID: '+v;
+}
+
+function fitSingle(text,weight,size,maxW,minSize){
+  minSize=minSize||22;
+  var s=size;
+  ctx.font=font(weight,s);
+  while(s>minSize && ctx.measureText(text).width>maxW){ s-=2; ctx.font=font(weight,s); }
+  if(ctx.measureText(text).width>maxW){
+    var t=text;
+    while(t.length>1 && ctx.measureText(t+'…').width>maxW) t=t.slice(0,-1);
+    return {text:t+'…', size:s};
+  }
+  return {text:text, size:s};
+}
+function wrapLines(text,maxW){
+  var out=[], paras=String(text).split(/\n/);
+  for(var pi=0; pi<paras.length; pi++){
+    var p=paras[pi].trim();
+    if(!p) continue;
+    var words=p.split(/\s+/), line='';
+    for(var wi=0; wi<words.length; wi++){
+      var w=words[wi];
+      var t=line ? line+' '+w : w;
+      if(ctx.measureText(t).width<=maxW){ line=t; continue; }
+      if(line){ out.push(line); line=''; }
+      if(ctx.measureText(w).width<=maxW){ line=w; continue; }
+      var cur='';
+      for(var ci=0; ci<w.length; ci++){
+        var ch=w[ci];
+        if(!cur || ctx.measureText(cur+ch).width<=maxW){ cur+=ch; }
+        else { out.push(cur); cur=ch; }
+      }
+      line=cur;
+    }
+    if(line) out.push(line);
+  }
+  return out;
+}
+function fitLines(text,weight,maxSize,minSize,maxW,maxLines){
+  var size=maxSize, lines=[];
+  for(; size>=minSize; size-=2){
+    ctx.font=font(weight,size);
+    lines=wrapLines(text,maxW);
+    if(lines.length<=maxLines) return {size:size, lines:lines};
+  }
+  size=minSize;
+  ctx.font=font(weight,size);
+  lines=wrapLines(text,maxW);
+  if(lines.length>maxLines){
+    lines=lines.slice(0,maxLines);
+    var last=lines[maxLines-1];
+    while(last.length>1 && ctx.measureText(last+'…').width>maxW) last=last.slice(0,-1);
+    lines[maxLines-1]=last+'…';
+  }
+  return {size:size, lines:lines};
+}
+
+var PHONE_PATH=new Path2D('M6.6 3h2.2l1.5 4.2-2 1.4a12 12 0 0 0 5.9 5.9l1.4-2L20 14.9v2.2A2.9 2.9 0 0 1 17.1 20C10.4 19.7 4.3 13.6 4 6.9A2.9 2.9 0 0 1 6.6 3Z');
+var CHAT_PATH=new Path2D('M12 4c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 6L6.5 20l3.6-2.3c.6.1 1.2.2 1.9.2 5 0 9-3.1 9-7s-4-7-9-7z');
+function glyph(path,cx,cy,size,color){
+  ctx.save(); ctx.translate(cx-size/2,cy-size/2); ctx.scale(size/24,size/24);
+  ctx.fillStyle=color; ctx.fill(path); ctx.restore();
+}
+function glow(cx,cy,r,color,a){
+  var g=ctx.createRadialGradient(cx,cy,0,cx,cy,r);
+  g.addColorStop(0,hexA(color,a)); g.addColorStop(1,hexA(color,0));
+  ctx.fillStyle=g; ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.fill();
+}
+function sparkle(cx,cy,r,color,a){
+  ctx.save(); ctx.translate(cx,cy); ctx.fillStyle=hexA(color,a); ctx.beginPath();
+  for(var i=0;i<8;i++){
+    var ang=i*Math.PI/4, rad=(i%2===0)? r : r*0.3;
+    var x=Math.cos(ang)*rad, y=Math.sin(ang)*rad;
+    if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+  }
+  ctx.closePath(); ctx.fill(); ctx.restore();
+}
+
+function collect(){
+  return {
+    theme:theme,
+    name:val(nmEl), title:val(rankEl), company:val(coEl),
+    cred:linesOf(credEl,2), tel:val(telEl), kid:val(kidEl),
+    quote:val(quoteEl), when:linesOf(whenEl,3),
+    pos:Math.max(0,Math.min(1,(parseFloat(posEl.value)||0)/100)),
+    qr:!!(qrImg && qrImg.naturalWidth>0)
+  };
+}
+function allTextOf(d){
+  return [d.name,d.title,d.company,d.cred.join(''),telFmt(d.tel),kakaoText(d.kid),d.quote,d.when.join(''),
+    '이름','사진을 넣어 주세요','이럴 때 연락 주세요','010-0000-0000','카톡 ID: ',
+    '카톡 1:1 상담 QR','휴대폰 카메라로 찍어 바로 연결'].join('');
+}
+
+function drawPhoto(d,T,photoH){
+  var x=PHOTO.x, y=PHOTO.y, w=PHOTO.w, h=(photoH||PHOTO.h), r=PHOTO.r;
+  ctx.save();
+  ctx.shadowColor='rgba(130,85,55,.20)'; ctx.shadowBlur=40; ctx.shadowOffsetY=16;
+  rr(x,y,w,h,r); ctx.fillStyle=T.tint; ctx.fill();
+  ctx.restore();
+  ctx.save();
+  rr(x,y,w,h,r); ctx.clip();
+  if(img && img.naturalWidth>0){
+    var sc=Math.max(w/img.naturalWidth, h/img.naturalHeight);
+    var dw=img.naturalWidth*sc, dh=img.naturalHeight*sc;
+    var dx=x+(w-dw)/2;
+    var dy=y-(dh-h)*d.pos;
+    ctx.drawImage(img,dx,dy,dw,dh);
+  }else{
+    var pg=ctx.createLinearGradient(x,y,x+w,y+h);
+    pg.addColorStop(0,'rgba(255,255,255,.85)'); pg.addColorStop(1,T.tint);
+    ctx.fillStyle=pg; ctx.fillRect(x,y,w,h);
+    ctx.fillStyle='rgba(255,255,255,.92)';
+    ctx.beginPath(); ctx.arc(x+w/2, y+h*0.40, 120, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(x+w/2, y+h*0.98, 330, 300, 0, Math.PI, Math.PI*2); ctx.fill();
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.font=font(800,44); ctx.fillStyle=T.accentInk;
+    ctx.fillText('사진을 넣어 주세요', x+w/2, y+h-92);
+    ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+  }
+  ctx.restore();
+  ctx.save();
+  rr(x+7,y+7,w-14,h-14,Math.max(4,r-7)); ctx.lineWidth=14; ctx.strokeStyle='rgba(255,255,255,.92)'; ctx.stroke();
+  rr(x,y,w,h,r); ctx.lineWidth=2; ctx.strokeStyle='rgba(255,255,255,.9)'; ctx.stroke();
+  ctx.restore();
+}
+
+function draw(d){
+  var T=THEMES[d.theme]||THEMES.cream;
+  var blocks=[];
+
+  /* 1) 이름 · 직함 · 소속 */
+  (function(){
+    var c=d.company, hasName=!!d.name, hasTitle=!!d.title;
+    var NS=124;
+    function measure(ns){
+      var ts=hasTitle?Math.round(ns*0.6):0;
+      ctx.font=font(800,ns);
+      var wn=ctx.measureText(hasName?d.name:'이름').width, wt=0;
+      if(hasName && hasTitle){ ctx.font=font(800,ts); wt=ctx.measureText(d.title).width; }
+      return {wn:wn, wt:wt, ts:ts};
+    }
+    var m=measure(NS);
+    while(NS>64 && m.wn+(m.wt?16+m.wt:0)>CW){ NS-=4; m=measure(NS); }
+    var chipH=c?50:0, chipGap=c?12:0, rowH=Math.round(NS*1.08);
+    blocks.push({h:chipH+chipGap+rowH, draw:function(x,y){
+      var yy=y;
+      if(c){
+        var cs=fitSingle(c,700,32,CW-80,24);
+        var ctw=ctx.measureText(cs.text).width;
+        var cw=Math.min(CW, 44+ctw+22);
+        rr(x,yy,cw,50,25); ctx.fillStyle='rgba(255,255,255,.74)'; ctx.fill();
+        rr(x,yy,cw,50,25); ctx.lineWidth=2; ctx.strokeStyle=T.line; ctx.stroke();
+        ctx.fillStyle=T.accent; ctx.beginPath(); ctx.arc(x+26,yy+25,6,0,Math.PI*2); ctx.fill();
+        ctx.font=font(700,cs.size); ctx.fillStyle=T.accentInk; ctx.textAlign='left'; ctx.textBaseline='middle';
+        ctx.fillText(cs.text,x+44,yy+26);
+        ctx.textBaseline='alphabetic';
+        yy+=chipH+chipGap;
+      }
+      ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+      var base=yy+Math.round(NS*0.86);
+      ctx.font=font(800,NS); ctx.fillStyle=hasName?T.ink:T.mute;
+      ctx.fillText(hasName?d.name:'이름', x, base);
+      if(hasName && hasTitle){
+        ctx.font=font(800,m.ts); ctx.fillStyle=T.accentInk;
+        ctx.fillText(d.title, x+m.wn+16, base);
+      }
+    }});
+  })();
+
+  /* 2) 자격·경력 */
+  if(d.cred.length){
+    var credH=54;
+    var fitCred=d.cred.slice(0,2).map(function(l){ return fitSingle(l,600,40,CW-34,26); });
+    blocks.push({h:fitCred.length*credH, draw:function(x,y){
+      var yy=y; ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+      fitCred.forEach(function(f){
+        ctx.fillStyle=T.accent; ctx.beginPath(); ctx.arc(x+9,yy+Math.round(credH/2),7,0,Math.PI*2); ctx.fill();
+        ctx.font=font(600,f.size); ctx.fillStyle=T.soft;
+        ctx.fillText(f.text, x+34, yy+38);
+        yy+=credH;
+      });
+    }});
+  }
+
+  /* 3) 연락처 */
+  (function(){
+    var tel=telFmt(d.tel)||'010-0000-0000', hasTel=!!d.tel;
+    var kid=kakaoText(d.kid);
+    var PH=88, KH=72, KG=14;
+    blocks.push({h:PH+(kid?KG+KH:0), draw:function(x,y){
+      var cxI=x+PH/2, cyI=y+PH/2;
+      ctx.fillStyle=T.tint; ctx.beginPath(); ctx.arc(cxI,cyI,PH/2,0,Math.PI*2); ctx.fill();
+      glyph(PHONE_PATH,cxI,cyI,42,T.accent);
+      var tf=fitSingle(tel,800,66,CW-PH-26,40);
+      ctx.font=font(800,tf.size); ctx.fillStyle=hasTel?T.ink:T.mute;
+      ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+      ctx.fillText(tf.text, x+PH+26, y+Math.round(PH/2+tf.size*0.36));
+      if(kid){
+        var ky=y+PH+KG;
+        ctx.fillStyle='rgba(255,255,255,.82)'; ctx.beginPath(); ctx.arc(x+KH/2,ky+KH/2,KH/2,0,Math.PI*2); ctx.fill();
+        ctx.lineWidth=2; ctx.strokeStyle=T.line; ctx.stroke();
+        glyph(CHAT_PATH,x+KH/2,ky+KH/2,34,T.accent);
+        var kf=fitSingle(kid,700,42,CW-KH-24,28);
+        ctx.font=font(700,kf.size); ctx.fillStyle=T.soft;
+        ctx.fillText(kf.text, x+KH+24, ky+Math.round(KH/2+kf.size*0.36));
+      }
+    }});
+  })();
+
+  /* 4) 한마디 */
+  if(d.quote){
+    var q=fitLines(d.quote,700,42,28,CW-46-38,2);
+    var lineH=Math.round(q.size*1.42), padT=26, padB=26;
+    var qh=padT+padB+q.lines.length*lineH;
+    blocks.push({h:qh, draw:function(x,y){
+      ctx.save();
+      ctx.shadowColor='rgba(150,95,65,.12)'; ctx.shadowBlur=22; ctx.shadowOffsetY=8;
+      rr(x,y,CW,qh,34); ctx.fillStyle='rgba(255,255,255,.74)'; ctx.fill();
+      ctx.restore();
+      rr(x,y,CW,qh,34); ctx.lineWidth=2; ctx.strokeStyle=T.line; ctx.stroke();
+      rr(x+12,y+22,10,qh-44,5); ctx.fillStyle=T.accent; ctx.fill();
+      ctx.font=font(700,q.size); ctx.fillStyle=T.ink; ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+      var yy=y+padT;
+      for(var i=0;i<q.lines.length;i++){
+        ctx.fillText(q.lines[i], x+46, yy+Math.round(q.size*0.92));
+        yy+=lineH;
+      }
+    }});
+  }
+
+  /* 5) 이럴 때 연락 주세요 */
+  if(d.when.length){
+    (function(){
+    var list=d.when.slice(0,3), cnt=list.length;
+    var labelH=44, gapL=12, TH=104, TG=18;
+    var wh=labelH+gapL+TH;
+    blocks.push({h:wh, draw:function(x,y){
+      ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+      ctx.font=font(800,40); ctx.fillStyle=T.accentInk;
+      ctx.fillText('이럴 때 연락 주세요', x+2, y+40);
+      var tw=(CW-TG*(cnt-1))/cnt;
+      for(var i=0;i<cnt;i++){
+        var tx=x+i*(tw+TG), ty=y+labelH+gapL;
+        ctx.save();
+        ctx.shadowColor='rgba(150,95,65,.10)'; ctx.shadowBlur=18; ctx.shadowOffsetY=6;
+        rr(tx,ty,tw,TH,26); ctx.fillStyle='rgba(255,255,255,.84)'; ctx.fill();
+        ctx.restore();
+        rr(tx,ty,tw,TH,26); ctx.lineWidth=2; ctx.strokeStyle=T.line; ctx.stroke();
+        var f=fitLines(list[i],800,32,22,tw-34,2);
+        var lh=Math.round(f.size*1.3);
+        var total=f.lines.length*lh;
+        var ly=ty+Math.round((TH-total)/2);
+        ctx.font=font(800,f.size); ctx.fillStyle=T.ink; ctx.textAlign='center';
+        for(var j=0;j<f.lines.length;j++){
+          ctx.fillText(f.lines[j], tx+tw/2, ly+Math.round(f.size*0.92));
+          ly+=lh;
+        }
+        ctx.textAlign='left';
+      }
+    }});
+    })();
+  }
+
+  /* 사진 높이 정하기 (상담 QR이 들어가면 아래 자리를 비워 둔다) */
+  var sum=0, bi;
+  for(bi=0;bi<blocks.length;bi++) sum+=blocks[bi].h;
+  var bCount=blocks.length;
+  var hasQR=!!(d.qr && qrImg && qrImg.naturalWidth>0);
+  var photoH=PHOTO.h, QR_BAND_MIN=300;
+  if(hasQR){
+    var tries=[880,820,760,700,640,590];
+    photoH=tries[tries.length-1];
+    for(var ti=0; ti<tries.length; ti++){
+      var hh=tries[ti], tAt=PHOTO.y+hh+46, tEnd=tAt+sum+16*Math.max(0,bCount-1);
+      if(AREA_BOTTOM - tEnd >= QR_BAND_MIN){ photoH=hh; break; }
+    }
+  }
+  var areaTop=PHOTO.y+photoH+46, area=AREA_BOTTOM-areaTop;
+
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.clearRect(0,0,W,H);
+  var g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,T.bgTop); g.addColorStop(1,T.bgBottom);
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+
+  glow(1040,80,470,T.decor,.60);
+  glow(10,1870,430,T.decor2,.60);
+  glow(540,700,430,'#ffffff',.30);
+
+  sparkle(1008,142,16,T.accent,.38);
+  sparkle(66,Math.min(1004, PHOTO.y+photoH+26),11,T.accent,.30);
+  sparkle(1016,1848,13,T.accent,.32);
+
+  drawPhoto(d,T,photoH);
+
+  /* 세로 배치 */
+  var gap=16, topOff=0;
+  if(bCount>1){
+    var natural=sum+16*(bCount-1);
+    if(natural<=area){
+      var slack=area-natural;
+      if(hasQR){
+        var band0=AREA_BOTTOM-(areaTop+natural);
+        var reserve=Math.min(302, band0);
+        var availQR=area-reserve;
+        topOff=Math.max(0, Math.floor((availQR-natural)*0.5));
+        gap=16;
+      }else{
+        gap=16+Math.min(30,Math.floor(slack*0.6/(bCount-1)));
+        var used=sum+gap*(bCount-1);
+        topOff=Math.floor((area-used)*0.5);
+      }
+    }else{
+      gap=Math.max(8,Math.floor((area-sum)/(bCount-1)));
+    }
+  }else if(bCount===1){
+    if(!hasQR) topOff=Math.floor((area-sum)*0.5);
+  }
+  var y=areaTop+topOff;
+  for(bi=0;bi<bCount;bi++){
+    blocks[bi].draw(CX,y);
+    y+=blocks[bi].h+gap;
+  }
+  var contentEnd=y-gap;
+
+  /* 6) 카톡 1:1 상담 QR (오른쪽 아래) */
+  if(hasQR){
+    var band=AREA_BOTTOM-contentEnd;
+    var qrTile=Math.min(288, band-14);
+    if(qrTile>=110){
+      var qx=CX+CW-qrTile, qy=AREA_BOTTOM-qrTile, qrR=Math.round(qrTile*0.12);
+      ctx.save();
+      ctx.shadowColor='rgba(150,95,65,.16)'; ctx.shadowBlur=22; ctx.shadowOffsetY=8;
+      rr(qx,qy,qrTile,qrTile,qrR); ctx.fillStyle='#FFFFFF'; ctx.fill();
+      ctx.restore();
+      rr(qx,qy,qrTile,qrTile,qrR); ctx.lineWidth=2; ctx.strokeStyle=T.line; ctx.stroke();
+      var qpad=Math.round(qrTile*0.05), qinner=qrTile-2*qpad;
+      ctx.drawImage(qrImg, qx+qpad, qy+qpad, qinner, qinner);
+      var cpx=qx-28;
+      ctx.textAlign='right'; ctx.textBaseline='alphabetic';
+      var capSize=Math.min(42, Math.max(30, Math.round(qrTile*0.18)));
+      ctx.font=font(800,capSize); ctx.fillStyle=T.ink;
+      ctx.fillText('카톡 1:1 상담 QR', cpx, qy+Math.round(qrTile*0.5)-4);
+      var sub=fitSingle('휴대폰 카메라로 찍어 바로 연결', 600, Math.max(24,Math.round(capSize*0.64)), cpx-CX-8, 20);
+      ctx.font=font(600,sub.size); ctx.fillStyle=T.soft;
+      ctx.fillText(sub.text, cpx, qy+Math.round(qrTile*0.5)+Math.round(capSize*0.95));
+      ctx.textAlign='left';
+    }
+  }
+}
+
+function stateIsValid(d){
+  return !!d.name && !!d.tel && d.tel.replace(/\D/g,'').length>=7;
+}
+function publish(d){
+  try{
+    var data=cv.toDataURL('image/png');
+    cardImg.src=data;
+    cardImg.hidden=false;
+  }catch(e){}
+  var ok=stateIsValid(d);
+  saveBtn.disabled=!ok;
+  needEl.hidden=ok;
+  if(!ok){
+    if(!d.name && !d.tel) needEl.textContent='이름과 전화번호를 넣으면 저장할 수 있어요.';
+    else if(!d.name) needEl.textContent='이름을 넣으면 저장할 수 있어요.';
+    else needEl.textContent='전화번호를 넣으면 저장할 수 있어요.';
+  }
+  var base=(d.name||'모바일').replace(/[\\/:*?"<>|]/g,'');
+  fileNameEl.textContent=base+'_모바일명함.png';
+}
+
+function render(){
+  var d=collect();
+  var txt=allTextOf(d);
+  var my=++seq;
+  var ready=(document.fonts && document.fonts.load)
+    ? Promise.all([600,700,800].map(function(w){
+        try{ return document.fonts.load(font(w,40), txt); }catch(e){ return Promise.resolve(); }
+      }))
+    : Promise.resolve();
+  ready.then(function(){ return document.fonts && document.fonts.ready ? document.fonts.ready : null; })
+    .catch(function(){})
+    .then(function(){
+      if(my!==seq) return;
+      draw(d);
+      publish(d);
+    });
+}
+function schedule(){ clearTimeout(debTimer); debTimer=setTimeout(render,90); }
+
+function updateQuickStates(){
+  var rv=val(rankEl);
+  $$('#rankQuick .chip').forEach(function(b){
+    b.setAttribute('aria-pressed', String(b.getAttribute('data-rank')===rv));
+  });
+  var cl=linesOf(credEl,2);
+  $$('#credQuick .chip').forEach(function(b){
+    b.setAttribute('aria-pressed', String(cl.indexOf(b.getAttribute('data-v'))>=0));
+  });
+}
+
+function buildQuick(){
+  var qc=$('credQuick');
+  QUICK.cred.forEach(function(v){
+    var b=document.createElement('button'); b.type='button'; b.className='chip'; b.textContent=v; b.setAttribute('data-v',v); b.setAttribute('aria-pressed','false');
+    b.addEventListener('click',function(){
+      var ls=linesOf(credEl,2), at=ls.indexOf(v);
+      if(at>=0){ ls.splice(at,1); credEl.value=ls.join('\n'); }
+      else{
+        ls.push(v);
+        if(ls.length>2) ls=ls.slice(-2);
+        credEl.value=ls.join('\n');
+        if(v.indexOf('○')>=0){
+          credEl.focus();
+          var idx=credEl.value.indexOf('○');
+          if(idx>=0){ try{ credEl.setSelectionRange(idx,idx+1); }catch(e){} }
+        }
+      }
+      updateQuickStates(); schedule();
+    });
+    qc.appendChild(b);
+  });
+
+  var qq=$('quoteQuick');
+  QUICK.quote.forEach(function(o){
+    var b=document.createElement('button'); b.type='button'; b.className='chip chip--mint'; b.textContent=o.label;
+    b.addEventListener('click',function(){ quoteEl.value=o.value; schedule(); });
+    qq.appendChild(b);
+  });
+
+  var wq=$('whenQuick');
+  QUICK.when.forEach(function(o){
+    var b=document.createElement('button'); b.type='button'; b.className='chip'; b.textContent=o.label;
+    b.addEventListener('click',function(){ whenEl.value=o.value; schedule(); });
+    wq.appendChild(b);
+  });
+}
+
+function buildSwatches(){
+  var wrap=$('swatches'), html='';
+  SW_ORDER.forEach(function(k){
+    var T=THEMES[k];
+    html+='<button type="button" class="sw" role="radio" aria-checked="'+(k===theme)+'" data-theme="'+k+'" aria-label="'+T.name+(T.basic?' (기본)':'')+'">'
+      +'<span class="sw__chip" style="background:linear-gradient(135deg,'+T.bgTop+' 0%,'+T.bgBottom+' 100%)">'
+      +'<span class="sw__dot" style="background:'+T.accent+'"></span>'
+      +'<span class="sw__bars"><i style="background:'+T.ink+'"></i><i style="background:'+T.accentInk+'"></i></span>'
+      +'<span class="sw__pick" aria-hidden="true">●</span>'
+      +'</span>'
+      +'<span class="sw__name">'+T.name+(T.basic?' <em>기본</em>':'')+'</span>'
+      +'</button>';
+  });
+  wrap.innerHTML=html;
+  $$('.sw',wrap).forEach(function(b){
+    b.addEventListener('click',function(){
+      theme=b.getAttribute('data-theme');
+      $$('.sw',wrap).forEach(function(x){ x.setAttribute('aria-checked', String(x===b)); });
+      schedule();
+    });
+  });
+}
+
+function clampLines(el,n){
+  var ls=el.value.split('\n');
+  if(ls.length>n){ el.value=ls.slice(0,n).join('\n'); }
+}
+function bindInput(el,opt){
+  el.addEventListener('compositionstart',function(){ composing=true; });
+  el.addEventListener('compositionend',function(){ composing=false; if(opt && opt.maxLines) clampLines(el,opt.maxLines); updateQuickStates(); schedule(); });
+  el.addEventListener('input',function(e){
+    if(composing || (e && e.isComposing)) return;
+    if(opt && opt.maxLines) clampLines(el,opt.maxLines);
+    updateQuickStates(); schedule();
+  });
+}
+[nmEl,rankEl,coEl,telEl,kidEl].forEach(function(el){ bindInput(el); });
+bindInput(credEl,{maxLines:2});
+bindInput(quoteEl,{maxLines:2});
+bindInput(whenEl,{maxLines:3});
+posEl.addEventListener('input', function(){ schedule(); });
+
+$$('#rankQuick .chip').forEach(function(b){
+  b.addEventListener('click',function(){ rankEl.value=b.getAttribute('data-rank'); updateQuickStates(); schedule(); });
+});
+
+photoInput.addEventListener('change',function(){
+  var f=this.files && this.files[0];
+  if(!f) return;
+  if(f.type && f.type.indexOf('image/')!==0){
+    photoMsg.textContent='사진 파일(이미지)만 넣을 수 있어요.'; this.value=''; return;
+  }
+  var inputEl=this;
+  var url=URL.createObjectURL(f), im=new Image();
+  im.onload=function(){
+    if(photoURL) URL.revokeObjectURL(photoURL);
+    photoURL=url; img=im;
+    thumbEl.style.backgroundImage='url("'+url+'")'; thumbEl.textContent=''; thumbEl.classList.add('has');
+    posBox.hidden=false;
+    photoBtnText.textContent='다른 사진으로 바꾸기';
+    photoMsg.textContent='사진을 넣었어요. 마음에 안 들면 다른 사진으로 바꿀 수 있어요.';
+    schedule();
+  };
+  im.onerror=function(){
+    URL.revokeObjectURL(url);
+    photoMsg.textContent='사진을 열 수 없어요. 다른 사진으로 해 주세요.';
+    inputEl.value='';
+  };
+  im.src=url;
+});
+
+saveBtn.addEventListener('click', function(){
+  if(saveBtn.disabled) return;
+  var d=collect();
+  var fname=((d.name||'모바일').replace(/[\\/:*?"<>|]/g,'')+'_모바일명함.png');
+  function done(){
+    savedMsg.textContent='명함 이미지를 저장했어요. 다운로드 폴더를 확인해 보세요.';
+    setTimeout(function(){ if(savedMsg.textContent) savedMsg.textContent=''; }, 6000);
+  }
+  function fallback(){
+    var a=document.createElement('a');
+    a.href=cv.toDataURL('image/png'); a.download=fname;
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ a.remove(); }, 1500);
+    done();
+  }
+  if(cv.toBlob){
+    cv.toBlob(function(blob){
+      if(!blob){ fallback(); return; }
+      var url=URL.createObjectURL(blob);
+      var a=document.createElement('a');
+      a.href=url; a.download=fname;
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 1500);
+      done();
+    },'image/png');
+  }else fallback();
+});
+
+/* ── 시작 ─────────────────────────────────────────────── */
+qrInput.addEventListener('change',function(){
+  var f=this.files && this.files[0];
+  if(!f) return;
+  if(f.type && f.type.indexOf('image/')!==0){
+    if(qrMsg) qrMsg.textContent='QR 이미지 파일(이미지)만 넣을 수 있어요.'; this.value=''; return;
+  }
+  var inputEl=this;
+  var url=URL.createObjectURL(f), im=new Image();
+  im.onload=function(){
+    if(qrURL) URL.revokeObjectURL(qrURL);
+    qrURL=url; qrImg=im;
+    qrThumb.style.backgroundImage='url("'+url+'")'; qrThumb.textContent=''; qrThumb.classList.add('has');
+    qrBtnText.textContent='다른 QR로 바꾸기';
+    if(qrMsg) qrMsg.textContent='QR 이미지를 넣었어요. 명함 오른쪽 아래에 들어가요.';
+    schedule();
+  };
+  im.onerror=function(){
+    URL.revokeObjectURL(url);
+    if(qrMsg) qrMsg.textContent='QR 이미지를 열 수 없어요. 다른 이미지로 해 주세요.';
+    inputEl.value='';
+  };
+  im.src=url;
+});
+
+buildSwatches();
+buildQuick();
+updateQuickStates();
+render();
+if(document.fonts && document.fonts.ready){
+  document.fonts.ready.then(function(){ schedule(); });
+}
+window.addEventListener('load', function(){ schedule(); });
+
+/* 첫 화면 탭: 주소의 #silbi · #sang · #card, 없으면 명함 만들기 */
+(function initTabs(){
+  var h=(location.hash||'').replace('#','');
+  showTab(tabIds.indexOf(h)>=0 ? h : 'card', false);
+})();
+
+/* 검증용 내부 핸들 (화면에는 쓰이지 않음) */
+window.__cardMaker={ draw:draw, collect:collect, render:render, THEMES:THEMES, setTheme:function(k){ theme=k; } };
+window.__tools={ calcSang:calcSang, sbCalc:sbCalc, showTab:showTab };
+})();
+</script>
+</body>
+</html>

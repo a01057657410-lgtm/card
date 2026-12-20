@@ -269,6 +269,13 @@ ul { margin: 0; padding: 0; list-style: none; }
   cursor: pointer;
 }
 .chip-link--kakao:active { background: #FFEEC6; }
+.chip-link--open {
+  background: linear-gradient(180deg, #F3FCF8 0%, #E2F5EC 100%);
+  border-color: #BFE4D3;
+  color: #2F6A53;
+}
+.chip-link--open:active { background: #D8F0E5; }
+.chip-link__arrow { font-size: .95em; font-weight: 800; }
 
 .hero__meta {
   display: flex; flex-wrap: wrap; justify-content: center; gap: 7px;
@@ -912,6 +919,12 @@ ul { margin: 0; padding: 0; list-style: none; }
 .footer-blog:active { transform: scale(.98); }
 .footer-blog__ico { font-size: 1.15em; line-height: 1; }
 .footer-blog__arrow { font-size: .95em; font-weight: 800; }
+.footer-maker {
+  background: linear-gradient(180deg, #FFF2E6 0%, #FFE0CB 100%);
+  border-color: #F3C8A9;
+  color: #8B4823;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), 0 12px 22px -14px rgba(180, 100, 60, .55);
+}
 .footer__legal {
   margin-top: 20px; font-size: 14.5px; line-height: 1.8; color: var(--muted);
 }
