@@ -62,9 +62,20 @@ button,input,textarea{font:inherit}
   background:linear-gradient(180deg,#FFE9D9 0%,#FFD8BF 100%); border-color:var(--peach-3); color:var(--coral-deep);
   box-shadow:0 8px 16px -10px rgba(190,95,55,.55), inset 0 1px 0 rgba(255,255,255,.8);
 }
+/* 모바일 명함 클릭 강조: 기존보다 10% 큰 글씨 · 더 굵게 · 연한 버터빛 + 형광펜 밑줄 */
+.topnav__link.topnav__link--cta{
+  font-size:16.5px; font-weight:900; color:var(--coral-deep); padding:8px 14px;
+  background:linear-gradient(180deg,#FFFAE3 0%,#FFE9AE 100%); border-color:#E6AE45;
+  box-shadow:0 8px 16px -10px rgba(190,130,45,.55), inset 0 1px 0 rgba(255,255,255,.9);
+}
+.topnav__link--cta .nav-mark{
+  background:linear-gradient(transparent 58%, rgba(255,196,84,.60) 58%, rgba(255,196,84,.60) 94%, transparent 94%);
+  border-radius:3px; padding:0 2px;
+}
 @media (min-width:820px){
   .topbar{position:sticky;top:0;z-index:30;padding:10px 16px;background:rgba(255,251,245,.9);backdrop-filter:saturate(1.2) blur(12px);-webkit-backdrop-filter:saturate(1.2) blur(12px);border-bottom:1px solid rgba(231,206,185,.55)}
   .topnav__link{font-size:16.5px;padding:9px 18px;min-height:50px}
+  .topnav__link.topnav__link--cta{font-size:18.15px;padding:9px 19px}
 }
 
 /* ── 페이지 공통 ──────────────────────────────────────── */
@@ -392,7 +403,7 @@ textarea.inp{resize:vertical;min-height:108px;line-height:1.55}
 
 <header class="topbar">
   <nav class="topnav" aria-label="바로 가기">
-    <a class="topnav__link" href="https://a01057657410-lgtm.github.io/card/"><span aria-hidden="true">📇</span> 신후선 팀장 명함</a>
+    <a class="topnav__link topnav__link--cta" href="./" aria-label="신후선 팀장 모바일 명함 보기"><span aria-hidden="true">👉</span><span class="nav-mark">모바일 명함 클릭</span></a>
     <a class="topnav__link is-active" href="maker.html#card" aria-current="page"><span aria-hidden="true">🪪</span> 명함 만들기</a>
   </nav>
 </header>
