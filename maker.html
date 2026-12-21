@@ -52,7 +52,7 @@ button,input,textarea{font:inherit}
 .topbar{padding:12px 12px 0}
 .topnav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:1080px;margin:0 auto}
 .topnav__link{
-  display:inline-flex;align-items:center;gap:5px;min-height:46px;padding:8px 13px;border-radius:999px;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:48px;padding:8px 13px;border-radius:16px;
   background:rgba(255,255,255,.8); border:2px solid var(--line); color:var(--body);
   font-size:15px; font-weight:800; letter-spacing:-.03em; line-height:1.2; text-decoration:none; white-space:nowrap;
   box-shadow:0 4px 10px -8px rgba(150,95,65,.4); -webkit-tap-highlight-color:transparent;
@@ -62,27 +62,37 @@ button,input,textarea{font:inherit}
   background:linear-gradient(180deg,#FFE9D9 0%,#FFD8BF 100%); border-color:var(--peach-3); color:var(--coral-deep);
   box-shadow:0 8px 16px -10px rgba(190,95,55,.55), inset 0 1px 0 rgba(255,255,255,.8);
 }
-/* 모바일 명함 클릭 강조: 기존보다 10% 큰 글씨 · 더 굵게 · 연한 버터빛 + 형광펜 밑줄 */
+/* 모바일 명함 클릭 강조: 1.1배 큰 글씨 · 굵기 900 · 버건디/코랄 글씨 + 선명한 노란 형광펜 + 앰버 테두리 (아래 탭과 같은 둥근 사각형) */
 .topnav__link.topnav__link--cta{
-  font-size:16.5px; font-weight:900; color:var(--coral-deep); padding:8px 14px;
-  background:linear-gradient(180deg,#FFFAE3 0%,#FFE9AE 100%); border-color:#E6AE45;
-  box-shadow:0 8px 16px -10px rgba(190,130,45,.55), inset 0 1px 0 rgba(255,255,255,.9);
+  font-size:16.5px; font-weight:900; color:#8A2C0E; padding:8px 13px; border-radius:16px;
+  background:linear-gradient(180deg,#FFFCEB 0%,#FFEFC2 100%); border:2.5px solid #E29A2E;
+  box-shadow:0 10px 20px -12px rgba(210,140,40,.8), inset 0 2px 0 rgba(255,255,255,.95), inset 0 -3px 0 rgba(220,160,60,.16);
 }
 .topnav__link--cta .nav-mark{
-  background:linear-gradient(transparent 58%, rgba(255,196,84,.60) 58%, rgba(255,196,84,.60) 94%, transparent 94%);
-  border-radius:3px; padding:0 2px;
+  background:linear-gradient(transparent 10%, rgba(255,214,64,.88) 10%, rgba(255,214,64,.88) 92%, transparent 92%);
+  border-radius:4px; padding:1px 3px;
 }
 @media (min-width:820px){
   .topbar{position:sticky;top:0;z-index:30;padding:10px 16px;background:rgba(255,251,245,.9);backdrop-filter:saturate(1.2) blur(12px);-webkit-backdrop-filter:saturate(1.2) blur(12px);border-bottom:1px solid rgba(231,206,185,.55)}
-  .topnav__link{font-size:16.5px;padding:9px 18px;min-height:50px}
-  .topnav__link.topnav__link--cta{font-size:18.15px;padding:9px 19px}
+  .topnav__link{font-size:16.5px;padding:9px 18px;min-height:50px;border-radius:16px}
+  .topnav__link.topnav__link--cta{font-size:18.15px;padding:9px 18px;border-radius:16px}
 }
 
 /* ── 페이지 공통 ──────────────────────────────────────── */
 .page{max-width:1120px;margin:0 auto;padding:0 14px 36px}
 .intro{text-align:center;padding:16px 8px 0}
 .intro__t{margin:0;font-size:clamp(20px,4.8vw,26px);font-weight:800;letter-spacing:-.03em;color:var(--ink)}
-.intro__s{margin:4px 0 0;font-size:15px;font-weight:700;color:var(--muted)}
+.intro__s{margin:6px 0 0;font-size:15.5px;font-weight:800;color:var(--body);line-height:1.75}
+.intro__l{display:inline-block;margin:0 5px}
+/* 형광펜 강조 (밝은 파스텔 바탕 위 노란 형광펜 + 선명한 글씨색) */
+mark.hl,.hl{
+  background:linear-gradient(transparent 52%, rgba(255,212,74,.78) 52%, rgba(255,212,74,.78) 95%, transparent 95%);
+  color:#91300E; font-weight:900; padding:0 3px; border-radius:4px;
+}
+.safe__txt .hl-safe,.res-empty__s .hl-safe{
+  color:#1C5841; font-weight:900; padding:0 2px; border-radius:4px;
+  background:linear-gradient(transparent 52%, rgba(255,224,104,.72) 52%, rgba(255,224,104,.72) 96%, transparent 96%);
+}
 
 /* ── 도구 탭 ──────────────────────────────────────────── */
 .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px auto 0;max-width:840px}
@@ -98,9 +108,10 @@ button,input,textarea{font:inherit}
 .tab__ico{font-size:22px;line-height:1}
 .tab__t{display:block;font-size:16.5px;word-break:keep-all}
 .tab[aria-selected="true"]{
-  background:linear-gradient(180deg,#FFE9D9 0%,#FFD7BE 100%);border-color:var(--peach-3);color:var(--coral-deep);
-  box-shadow:0 12px 22px -14px rgba(190,95,55,.6), inset 0 1px 0 rgba(255,255,255,.85);
+  background:linear-gradient(180deg,#FFF0C2 0%,#FFD4A6 100%);border-color:#E79368;color:#8A2C0E;
+  box-shadow:0 12px 22px -12px rgba(190,95,55,.7), inset 0 2px 0 rgba(255,255,255,.9);
 }
+.tab[aria-selected="true"] .tab__t{background:linear-gradient(transparent 58%, rgba(255,212,74,.7) 58%, rgba(255,212,74,.7) 94%, transparent 94%);border-radius:4px;padding:0 3px}
 @media (min-width:760px){
   .tabs{gap:10px;margin-top:16px}
   .tab{flex-direction:row;gap:8px;min-height:62px;padding:10px 18px;border-radius:999px}
@@ -110,7 +121,7 @@ button,input,textarea{font:inherit}
 .phead{text-align:center;padding:18px 6px 0;max-width:780px;margin:0 auto}
 .phead__kicker{display:inline-flex;align-items:center;gap:6px;margin:0;padding:6px 14px;border-radius:999px;background:#FFF1E4;border:1.5px solid #F5D6BE;color:#A1502A;font-size:15px;font-weight:800}
 .phead__title{margin:12px 0 0;font-size:clamp(26px,6.8vw,40px);line-height:1.3;letter-spacing:-.035em;font-weight:800;color:var(--ink)}
-.phead__title em{font-style:normal;color:var(--coral-2);background:linear-gradient(transparent 60%, #FFE3A9 60%);padding:0 3px;border-radius:4px}
+.phead__title em{font-style:normal;color:#9A3210;font-weight:900;background:linear-gradient(transparent 54%, #FFDE7C 54%, #FFDE7C 95%, transparent 95%);padding:0 4px;border-radius:4px}
 .phead__lead{margin:10px auto 0;max-width:620px;font-size:17.5px;line-height:1.6;color:var(--body);font-weight:500}
 .phead--qr .phead__row{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px;text-align:left}
 .phead--qr .phead__title{margin:0;flex:1 1 auto;min-width:0;font-size:clamp(21px,5.3vw,38px)}
@@ -138,8 +149,9 @@ button,input,textarea{font:inherit}
 .panel{background:linear-gradient(180deg,#FFFFFF 0%,#FFFCF8 100%);border:2px solid var(--line);border-radius:28px;box-shadow:var(--shadow-card);padding:20px 16px}
 @media (min-width:560px){.panel{padding:26px 24px}}
 .block + .block{margin-top:22px;padding-top:22px;border-top:1.5px solid #F4E7DB}
-.block__t{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:21px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.3}
-.block__n{flex:0 0 auto;display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:linear-gradient(180deg,#FFE7D5 0%,#FFD1B5 100%);color:#9E4A23;font-size:18px;font-weight:800;box-shadow:inset 0 1px 0 rgba(255,255,255,.85), 0 6px 12px -9px rgba(170,95,55,.6)}
+.block__t{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:21px;font-weight:900;letter-spacing:-.03em;color:var(--ink);line-height:1.3}
+.block__n{flex:0 0 auto;display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:linear-gradient(180deg,#FFF5BE 0%,#FFD26E 100%);border:1.5px solid #EFB54E;color:#8A2F0E;font-size:20px;font-weight:900;box-shadow:inset 0 1px 0 rgba(255,255,255,.95), 0 7px 13px -8px rgba(205,125,35,.65)}
+.block__t .hl{background:linear-gradient(transparent 56%, rgba(255,212,74,.72) 56%, rgba(255,212,74,.72) 95%, transparent 95%)}
 .block__hint{margin:9px 2px 0;font-size:15.5px;line-height:1.55;color:var(--muted);font-weight:600}
 .block__hint strong{color:var(--coral-2);font-weight:800}
 .field + .field{margin-top:16px}
@@ -285,8 +297,9 @@ textarea.inp{resize:vertical;min-height:108px;line-height:1.55}
 .upload__thumb.has{border-style:solid;border-color:#F1CDB4}
 .upload__btn{
   flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:84px;padding:12px 14px;cursor:pointer;
-  border:2px dashed #EDC3A2;border-radius:20px;background:linear-gradient(180deg,#FFF8F1,#FFEFE2);color:#8E4A24;
-  font-size:19px;font-weight:800;letter-spacing:-.02em;text-align:center;line-height:1.3;
+  border:2px dashed #E7A96C;border-radius:20px;background:linear-gradient(180deg,#FFF8DA 0%,#FFE7BC 100%);color:#8A360F;
+  font-size:19px;font-weight:900;letter-spacing:-.02em;text-align:center;line-height:1.3;
+  box-shadow:0 10px 18px -12px rgba(200,130,45,.7), inset 0 2px 0 rgba(255,255,255,.9);
   transition:transform .12s ease, box-shadow .15s ease; -webkit-tap-highlight-color:transparent;
 }
 .upload__btn:active{transform:scale(.99)}
@@ -325,15 +338,15 @@ textarea.inp{resize:vertical;min-height:108px;line-height:1.55}
 #cv{display:none}
 .preview__need{margin:10px 2px 0;text-align:center;font-size:16.5px;font-weight:800;color:#A0572F;line-height:1.5}
 .save{
-  display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:62px;margin-top:12px;padding:12px 14px;cursor:pointer;
-  border:none;border-radius:20px;background:linear-gradient(180deg,#E88054 0%,#CD5E32 100%);color:#fff;
-  font-size:20px;font-weight:800;letter-spacing:-.025em;line-height:1.3;
-  box-shadow:0 14px 26px -14px rgba(190,85,45,.8), inset 0 1px 0 rgba(255,255,255,.35);
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:64px;margin-top:14px;padding:14px 16px;cursor:pointer;
+  border:2px solid #E59B45;border-radius:20px;background:linear-gradient(180deg,#FFF6CC 0%,#FFCE8C 100%);color:#862B0D;
+  font-size:21px;font-weight:900;letter-spacing:-.025em;line-height:1.3;
+  box-shadow:0 14px 26px -12px rgba(205,125,40,.8), inset 0 2px 0 rgba(255,255,255,.9), inset 0 -3px 0 rgba(200,120,40,.18);
   transition:transform .14s ease, opacity .15s ease, background .15s ease; -webkit-tap-highlight-color:transparent;
 }
 .save:active{transform:scale(.985)}
 .save:focus-visible{outline:3px solid #E79B72;outline-offset:2px}
-.save:disabled{background:linear-gradient(180deg,#ECDDD1 0%,#DCC8B8 100%);color:#9A8575;box-shadow:none;cursor:not-allowed;transform:none}
+.save:disabled{background:linear-gradient(180deg,#F5E8DC 0%,#E7D5C5 100%);border-color:#E4D2C1;color:#9A8575;box-shadow:none;cursor:not-allowed;transform:none}
 .preview__msg{margin:9px 2px 0;text-align:center;font-size:15.5px;font-weight:700;color:#3E7A5F;min-height:1.2em}
 .preview__notes{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}
 .preview__notes li{position:relative;padding-left:24px;font-size:15.5px;line-height:1.5;font-weight:600;color:#7A6455}
@@ -403,7 +416,7 @@ textarea.inp{resize:vertical;min-height:108px;line-height:1.55}
 
 <header class="topbar">
   <nav class="topnav" aria-label="바로 가기">
-    <a class="topnav__link topnav__link--cta" href="./" aria-label="신후선 팀장 모바일 명함 보기"><span aria-hidden="true">👉</span><span class="nav-mark">모바일 명함 클릭</span></a>
+    <a class="topnav__link topnav__link--cta" href="./" aria-label="신후선 팀장 모바일 명함 보기"><span aria-hidden="true">👉</span><span class="nav-mark">모바일 명함 클릭 이동</span></a>
     <a class="topnav__link is-active" href="maker.html#card" aria-current="page"><span aria-hidden="true">🪪</span> 명함 만들기</a>
   </nav>
 </header>
@@ -413,7 +426,7 @@ textarea.inp{resize:vertical;min-height:108px;line-height:1.55}
 
   <div class="intro">
     <p class="intro__t">신후선 팀장의 무료 도구</p>
-    <p class="intro__s">무료 · 가입도 로그인도 없어요 · 넣은 정보는 이 기기에서만 쓰여요</p>
+    <p class="intro__s"><span class="intro__l"><mark class="hl">무료 · 가입도 로그인도 없어요</mark></span><span class="intro__l">넣은 정보는 <mark class="hl">이 기기에서만</mark> 쓰여요</span></p>
   </div>
 
   <nav class="tabs" role="tablist" aria-label="무료 도구 메뉴">
@@ -443,7 +456,7 @@ textarea.inp{resize:vertical;min-height:108px;line-height:1.55}
       <div class="safe__in">
         <span class="safe__ico" aria-hidden="true">🔒</span>
         <div>
-          <p class="safe__txt">입력하신 병원비는 이 기기 안에서만 계산되며 어디에도 저장되지 않습니다.</p>
+          <p class="safe__txt">입력하신 병원비는 <span class="hl-safe">이 기기 안에서만</span> 계산되며 어디에도 저장되지 않습니다.</p>
           <p class="safe__sub">서버로 보내지 않아요. 화면을 닫으면 입력한 금액도 사라져요.</p>
         </div>
       </div>
@@ -452,7 +465,7 @@ textarea.inp{resize:vertical;min-height:108px;line-height:1.55}
     <div class="calc-grid">
       <form class="panel calc-form" id="silbiForm" autocomplete="off" novalidate>
         <section class="block" aria-labelledby="sb-h1">
-          <h3 class="block__t" id="sb-h1"><span class="block__n">1</span>병원비 넣기</h3>
+          <h3 class="block__t" id="sb-h1"><span class="block__n">1</span><em class="hl">병원비</em> 넣기</h3>
           <div class="field">
             <label class="field__l" for="sbPay">급여 본인부담금 <i>(건강보험 적용 · 영수증의 급여 본인부담금)</i></label>
             <div class="won-wrap">
@@ -471,7 +484,7 @@ textarea.inp{resize:vertical;min-height:108px;line-height:1.55}
         </section>
 
         <section class="block" aria-labelledby="sb-h2">
-          <h3 class="block__t" id="sb-h2"><span class="block__n">2</span>통원인가요, 입원인가요?</h3>
+          <h3 class="block__t" id="sb-h2"><span class="block__n">2</span><em class="hl">통원</em>인가요, <em class="hl">입원</em>인가요?</h3>
           <div class="seg seg--2" id="sbVisit" role="group" aria-label="진료 구분">
             <button type="button" class="seg__btn is-on" data-visit="out" aria-pressed="true">🏥 통원 (외래·약국)</button>
             <button type="button" class="seg__btn" data-visit="in" aria-pressed="false">🛏️ 입원</button>
@@ -488,7 +501,7 @@ textarea.inp{resize:vertical;min-height:108px;line-height:1.55}
         </section>
 
         <section class="block" aria-labelledby="sb-h3">
-          <h3 class="block__t" id="sb-h3"><span class="block__n">3</span>가입한 실손 세대</h3>
+          <h3 class="block__t" id="sb-h3"><span class="block__n">3</span>가입한 <em class="hl">실손 세대</em></h3>
           <div class="gens" id="sbGen" role="radiogroup" aria-label="실손 세대">
             <button type="button" class="gen" role="radio" aria-checked="false" data-gen="g1">
               <span class="gen__radio" aria-hidden="true"></span>
@@ -516,7 +529,7 @@ textarea.inp{resize:vertical;min-height:108px;line-height:1.55}
           <div class="res-empty">
             <span class="res-empty__ico" aria-hidden="true">🧾</span>
             <p class="res-empty__t">급여나 비급여 금액을 넣으면<br>여기에 결과가 나와요.</p>
-            <p class="res-empty__s">금액은 이 기기 안에서만 계산돼요.</p>
+            <p class="res-empty__s">금액은 <span class="hl-safe">이 기기 안에서만</span> 계산돼요.</p>
           </div>
         </section>
         <p class="disclaim">※ 위 금액은 세대별 대표 약관으로 계산한 <b>예상 금액</b>이에요. 실제 지급액은 가입하신 보험사의 약관·특약(비급여 3대 특약 등)·자기부담 조건·한도에 따라 달라질 수 있습니다.</p>
@@ -537,7 +550,7 @@ textarea.inp{resize:vertical;min-height:108px;line-height:1.55}
       <div class="safe__in">
         <span class="safe__ico" aria-hidden="true">🔒</span>
         <div>
-          <p class="safe__txt">입력하신 생년월일은 이 기기 안에서만 계산되며 어디에도 저장되지 않습니다.</p>
+          <p class="safe__txt">입력하신 생년월일은 <span class="hl-safe">이 기기 안에서만</span> 계산되며 어디에도 저장되지 않습니다.</p>
           <p class="safe__sub">서버로 보내지 않아요. 화면을 닫으면 입력한 생년월일도 사라져요.</p>
         </div>
       </div>
@@ -546,7 +559,7 @@ textarea.inp{resize:vertical;min-height:108px;line-height:1.55}
     <div class="calc-grid">
       <form class="panel calc-form" id="sangForm" autocomplete="off" novalidate>
         <section class="block" aria-labelledby="sn-h1">
-          <h3 class="block__t" id="sn-h1"><span class="block__n">1</span>생년월일 넣기</h3>
+          <h3 class="block__t" id="sn-h1"><span class="block__n">1</span><em class="hl">생년월일</em> 넣기</h3>
           <div class="field">
             <label class="field__l" for="sangBirth">생년월일 8자리 <i>(주민등록상 생년월일)</i></label>
             <input class="inp" id="sangBirth" type="text" inputmode="numeric" maxlength="10" placeholder="예: 1985-05-15" autocomplete="off">
@@ -554,7 +567,7 @@ textarea.inp{resize:vertical;min-height:108px;line-height:1.55}
           </div>
         </section>
         <section class="block" aria-labelledby="sn-h2">
-          <h3 class="block__t" id="sn-h2"><span class="block__n">2</span>계산 기준</h3>
+          <h3 class="block__t" id="sn-h2"><span class="block__n">2</span><em class="hl">계산 기준</em></h3>
           <p class="sang-today" id="sangBasis" style="font-size:17px;font-weight:700;color:var(--body)">오늘 날짜를 기준으로 계산해요.</p>
           <ul class="sang-notes">
             <li>상령일은 생일에서 정확히 6개월 뒤인 날이에요. 그날부터 보험나이가 한 살 올라가요.</li>
@@ -569,7 +582,7 @@ textarea.inp{resize:vertical;min-height:108px;line-height:1.55}
           <div class="res-empty">
             <span class="res-empty__ico" aria-hidden="true">🎂</span>
             <p class="res-empty__t">생년월일을 넣으면<br>여기에 결과가 나와요.</p>
-            <p class="res-empty__s">생년월일은 이 기기 안에서만 계산돼요.</p>
+            <p class="res-empty__s">생년월일은 <span class="hl-safe">이 기기 안에서만</span> 계산돼요.</p>
           </div>
         </section>
       </aside>
@@ -595,7 +608,7 @@ textarea.inp{resize:vertical;min-height:108px;line-height:1.55}
       <div class="safe__in">
         <span class="safe__ico" aria-hidden="true">🔒</span>
         <div>
-          <p class="safe__txt">넣으신 사진·이름·전화번호는 이 기기 안에서만 그림으로 만들어지며 어디에도 저장되지 않습니다.</p>
+          <p class="safe__txt">넣으신 사진·이름·전화번호는 <span class="hl-safe">이 기기 안에서만</span> 그림으로 만들어지며 어디에도 저장되지 않습니다.</p>
           <p class="safe__sub">서버로 보내지 않아요. 저장 버튼을 누를 때만 내 기기에 그림 파일로 저장돼요.</p>
         </div>
       </div>
@@ -605,12 +618,12 @@ textarea.inp{resize:vertical;min-height:108px;line-height:1.55}
       <form class="panel form" id="cardForm" autocomplete="off" novalidate>
 
         <section class="block" aria-labelledby="b-color">
-          <h2 class="block__t" id="b-color"><span class="block__n">1</span>명함 색 고르기</h2>
+          <h2 class="block__t" id="b-color"><span class="block__n">1</span>명함 <em class="hl">색 고르기</em></h2>
           <div class="swatches" id="swatches" role="radiogroup" aria-label="명함 색 고르기"></div>
         </section>
 
         <section class="block" aria-labelledby="b-photo">
-          <h2 class="block__t" id="b-photo"><span class="block__n">2</span>프로필 사진</h2>
+          <h2 class="block__t" id="b-photo"><span class="block__n">2</span>프로필 <em class="hl">사진</em></h2>
           <div class="upload">
             <span class="upload__thumb" id="thumb" aria-hidden="true">📷</span>
             <label class="upload__btn" for="photo">
@@ -630,7 +643,7 @@ textarea.inp{resize:vertical;min-height:108px;line-height:1.55}
         </section>
 
         <section class="block" aria-labelledby="b-name">
-          <h2 class="block__t" id="b-name"><span class="block__n">3</span>이름과 직함</h2>
+          <h2 class="block__t" id="b-name"><span class="block__n">3</span><em class="hl">이름</em>과 <em class="hl">직함</em></h2>
           <div class="field">
             <label class="field__l" for="nm">이름 <span class="req">(필수)</span></label>
             <input class="inp" id="nm" type="text" maxlength="12" placeholder="예: 홍길동" autocomplete="off" enterkeyhint="next">
@@ -661,7 +674,7 @@ textarea.inp{resize:vertical;min-height:108px;line-height:1.55}
         </section>
 
         <section class="block" aria-labelledby="b-cred">
-          <h2 class="block__t" id="b-cred"><span class="block__n">4</span>자격·경력</h2>
+          <h2 class="block__t" id="b-cred"><span class="block__n">4</span><em class="hl">자격·경력</em></h2>
           <label class="field__l" for="cred">자격·경력 <i>(최대 2줄 · 한 줄에 하나씩)</i></label>
           <textarea class="inp" id="cred" rows="2" maxlength="70" placeholder="예: 손해보험·생명보험 설계사 자격&#10;보험 경력 15년 이상"></textarea>
           <div class="ex" id="credQuick"></div>
@@ -669,7 +682,7 @@ textarea.inp{resize:vertical;min-height:108px;line-height:1.55}
         </section>
 
         <section class="block" aria-labelledby="b-contact">
-          <h2 class="block__t" id="b-contact"><span class="block__n">5</span>연락처</h2>
+          <h2 class="block__t" id="b-contact"><span class="block__n">5</span><em class="hl">연락처</em></h2>
           <div class="field">
             <label class="field__l" for="tel">전화번호 <span class="req">(필수)</span></label>
             <input class="inp" id="tel" type="tel" inputmode="tel" maxlength="17" placeholder="010-0000-0000" autocomplete="off" enterkeyhint="next">
@@ -693,7 +706,7 @@ textarea.inp{resize:vertical;min-height:108px;line-height:1.55}
         </section>
 
         <section class="block" aria-labelledby="b-quote">
-          <h2 class="block__t" id="b-quote"><span class="block__n">6</span>한마디</h2>
+          <h2 class="block__t" id="b-quote"><span class="block__n">6</span><em class="hl">한마디</em></h2>
           <label class="field__l" for="quote">한마디 <i>(최대 2줄)</i></label>
           <textarea class="inp" id="quote" rows="2" maxlength="90">가입부터 보험금 청구까지
 옆에서 챙겨 드립니다.</textarea>
@@ -702,7 +715,7 @@ textarea.inp{resize:vertical;min-height:108px;line-height:1.55}
         </section>
 
         <section class="block" aria-labelledby="b-when">
-          <h2 class="block__t" id="b-when"><span class="block__n">7</span>이럴 때 연락 주세요</h2>
+          <h2 class="block__t" id="b-when"><span class="block__n">7</span>이럴 때 <em class="hl">연락</em> 주세요</h2>
           <label class="field__l" for="when">이럴 때 연락 주세요 <i>(한 줄에 하나, 최대 3줄)</i></label>
           <textarea class="inp" id="when" rows="3" maxlength="60">보험금 청구할 때
 보험료가 부담될 때
@@ -891,7 +904,7 @@ function renderSilbi(){
   if(!total){
     box.innerHTML='<div class="res-empty"><span class="res-empty__ico" aria-hidden="true">🧾</span>'+
       '<p class="res-empty__t">급여나 비급여 금액을 넣으면<br>여기에 결과가 나와요.</p>'+
-      '<p class="res-empty__s">금액은 이 기기 안에서만 계산돼요.</p></div>';
+      '<p class="res-empty__s">금액은 <span class="hl-safe">이 기기 안에서만</span> 계산돼요.</p></div>';
     return;
   }
   var gen=sbState.gen;
@@ -1005,7 +1018,7 @@ function renderSang(){
   function placeholder(txt){
     box.innerHTML='<div class="res-empty"><span class="res-empty__ico" aria-hidden="true">🎂</span>'+
       '<p class="res-empty__t">'+(txt||'생년월일을 넣으면<br>여기에 결과가 나와요.')+'</p>'+
-      '<p class="res-empty__s">생년월일은 이 기기 안에서만 계산돼요.</p></div>';
+      '<p class="res-empty__s">생년월일은 <span class="hl-safe">이 기기 안에서만</span> 계산돼요.</p></div>';
   }
   if(!raw){ msg.textContent='숫자 8자리만 넣으면 자동으로 연-월-일을 맞춰 드려요. (예: 19850515)'; msg.style.color=''; placeholder(); return; }
   if(raw.length<8){ msg.textContent='생년월일 8자리를 모두 넣어 주세요.'; msg.style.color='#BC5229'; placeholder('생년월일 8자리를 모두 채워 주세요.'); return; }
